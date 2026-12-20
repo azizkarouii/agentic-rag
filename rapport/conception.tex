@@ -1,0 +1,391 @@
+% =====================================================================
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Contexte}
+
+Le mini-projet précédent a produit un assistant documentaire fondé sur la génération augmentée par
+récupération (\emph{Retrieval-Augmented Generation}, RAG) : il répond en français à des questions sur
+l'usage de la data et de l'IA dans le football, à partir de quatre articles scientifiques, en citant
+ses sources à la page.
+
+Ce système suit toujours le même enchaînement : traduire la question, chercher huit passages, rédiger
+la réponse. Il a donc trois limites structurelles :
+\begin{itemize}
+  \item il ne connaît que \textbf{ses documents} : ni les statistiques de matchs, ni l'actualité ;
+  \item il ne \textbf{décide} de rien : une recherche qui échoue n'est jamais reformulée, et une
+        question en plusieurs parties n'est cherchée qu'une fois ;
+  \item il ne \textbf{contrôle} pas sa réponse et oublie les échanges précédents.
+\end{itemize}
+
+\section{Problématique}
+
+\begin{encadre}[Question directrice]
+Comment transformer un RAG classique en un système agentique qui choisit, interroge et combine seul
+plusieurs sources (documents, base SQL, Web), vérifie ses réponses, et que gagne-t-on réellement en
+qualité par rapport à ce que l'on perd en coût et en temps de réponse ?
+\end{encadre}
+
+\section{Objectifs}
+
+\begin{enumerate}[label=\textbf{O\arabic*.}, leftmargin=2.4em]
+  \item \textbf{Réutiliser} la base documentaire et le retriever du projet précédent.
+  \item \textbf{Ajouter} une base relationnelle interrogée en langage naturel et une recherche Web.
+  \item \textbf{Laisser le LLM décider} des outils à utiliser, de leur ordre et de leur combinaison.
+  \item \textbf{Fiabiliser} : reformulation, vérification des réponses, garde-fous, gestion des erreurs.
+  \item \textbf{Tracer} chaque décision, chaque observation et chaque source.
+  \item \textbf{Mesurer} l'apport de l'approche agentique : qualité, hallucinations, temps, tokens.
+\end{enumerate}
+
+\section{Contributions}
+
+\begin{itemize}
+  \item un \textbf{agent unique} LangGraph disposant des outils Documents, SQL et Web ;
+  \item une \textbf{base SQL} de trois tables sur la Coupe du monde 2022 et la CAN 2023, construite à
+        partir des données ouvertes de StatsBomb ;
+  \item une \textbf{vérification automatique} (\emph{Reflection}) qui renvoie l'agent au travail quand
+        un fait n'est pas étayé ;
+  \item une \textbf{évaluation comparative} reprenable, qui mesure à part l'attente due au quota ;
+  \item les trois travaux optionnels : un \textbf{serveur MCP}, un \textbf{agent graphique}
+        supplémentaire, et la seconde architecture, \textbf{multi-agent}, comparée à la première.
+\end{itemize}
+
+\section{Organisation du rapport}
+
+Le chapitre~\ref{ch:fondements} rappelle les notions utilisées. Le chapitre~\ref{ch:architecture}
+présente et justifie l'architecture, le chapitre~\ref{ch:sources} les trois sources et le
+chapitre~\ref{ch:agents} les agents, les outils et les mécanismes de fiabilité. Le
+chapitre~\ref{ch:interface} montre l'interface. Viennent ensuite les tests fonctionnels
+(chapitre~\ref{ch:tests}), l'analyse comparative (chapitre~\ref{ch:comparaison}), les travaux
+supplémentaires (chapitre~\ref{ch:bonus}) et la conclusion.
+
+% =====================================================================
+\chapter{Notions mobilisées}
+\label{ch:fondements}
+
+\section{Du RAG à l'Agentic RAG}
+
+Le RAG~\cite{lewis2020} réduit les hallucinations d'un grand modèle de langage (LLM) en lui
+fournissant des passages pertinents au moment de répondre. Dans sa forme classique, la chaîne est
+\emph{fixe} : le LLM intervient seulement à la fin. Dans un \emph{Agentic RAG}, le LLM pilote la
+recherche : il choisit les outils, lit leurs résultats, puis décide de continuer ou de répondre.
+
+\section{Boucle raisonnement--action}
+
+Le schéma ReAct~\cite{yao2023} alterne décisions, actions et observations. Les LLM récents le
+permettent par l'\textbf{appel d'outils} : le modèle ne rédige pas du texte, mais le nom d'une fonction
+et ses arguments dans un format structuré. Le programme exécute la fonction et lui renvoie le résultat.
+
+\section{Reflection}
+
+Un modèle peut relire une réponse et produire une critique qui sert à la corriger, comme dans
+Reflexion~\cite{shinn2023}. Ici, la critique s'appuie sur un élément vérifiable : le texte des sources
+citées.
+
+\section{LangChain et LangGraph}
+
+\textbf{LangChain} fournit les briques : messages, définition des outils, connexion au LLM.
+\textbf{LangGraph} décrit l'agent comme un graphe : des \emph{nœuds} lisent et modifient un \emph{état}
+partagé, et des \emph{arêtes conditionnelles} choisissent la suite. Ce formalisme rend explicites les
+boucles et leurs limites. Un \emph{checkpointer} conserve l'état d'une conversation.
+
+\section{Model Context Protocol}
+
+Le \emph{Model Context Protocol} (MCP)~\cite{mcp} est un protocole ouvert qui normalise la façon dont
+une application d'IA découvre et appelle des outils externes. Un outil exposé par un serveur MCP est
+utilisable par tout client compatible, sans développement propre à chacun.
+
+% =====================================================================
+\chapter{Architecture}
+\label{ch:architecture}
+
+\section{Vue d'ensemble}
+
+L'architecture principale est un \textbf{agent unique} disposant de trois outils de recherche
+(figure~\ref{fig:agent}). Un quatrième outil appelle l'agent graphique (chapitre~\ref{ch:bonus}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 0.95cm]
+  \node[blocgris] (q) {Question};
+  \node[bloc, right=of q] (e) {Garde-fous\\{\scriptsize entrée}};
+  \node[blocfonce, right=of e, minimum width=2.3cm] (a) {Agent\\{\scriptsize LLM + outils}};
+  \node[bloc, right=of a] (v) {Vérification\\{\scriptsize Reflection}};
+  \node[bloc, right=of v] (s) {Sortie\\{\scriptsize citations}};
+  \node[bloc, below=1.15cm of a, minimum width=2.3cm] (o) {Outils};
+  \node[base, below left=0.95cm and 1.5cm of o] (d) {Documents\\{\scriptsize ChromaDB}};
+  \node[base, below=0.95cm of o] (sql) {SQL\\{\scriptsize SQLite}};
+  \node[blocbleu, below right=1.15cm and 1.2cm of o] (w) {Web\\{\scriptsize DuckDuckGo}};
+  \draw[fleche] (q) -- (e);
+  \draw[fleche] (e) -- (a);
+  \draw[fleche] (a) -- (v);
+  \draw[fleche] (v) -- (s);
+  \draw[fleche] ([xshift=-5pt]a.south) -- node[etiquette, left] {décision} ([xshift=-5pt]o.north);
+  \draw[fleche] ([xshift=5pt]o.north) -- node[etiquette, right] {observation} ([xshift=5pt]a.south);
+  \draw[fleche] (v.north) to[bend right=38] node[etiquette, above] {correction} (a.north);
+  \draw[fleche, dashed] (e.north) -- ++(0,1.45) -| node[etiquette, pos=0.25, above] {question bloquée} (s.north);
+  \draw[fleche] (o) -- (d);
+  \draw[fleche] (o) -- (sql);
+  \draw[fleche] (o) -- (w);
+\end{tikzpicture}
+\caption{Graphe de l'agent unique. Une question bloquée par les garde-fous passe directement à la sortie.}
+\label{fig:agent}
+\end{figure}
+
+Le parcours d'une question est le suivant :
+\begin{enumerate}
+  \item les \textbf{garde-fous} refusent les demandes dangereuses sans appeler le LLM ;
+  \item l'\textbf{agent} choisit un ou plusieurs outils et rédige leurs requêtes ;
+  \item les \textbf{outils} s'exécutent ; leurs résultats, numérotés, reviennent à l'agent, qui peut
+        chercher à nouveau ;
+  \item la \textbf{vérification} compare la réponse proposée aux sources citées et peut la renvoyer à
+        l'agent ;
+  \item la \textbf{sortie} retire les citations inexistantes et enregistre l'échange en mémoire.
+\end{enumerate}
+
+\section{Justification du choix}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Agent unique et multi-agent : critères de choix.}
+\label{tab:choix}
+\begin{tabularx}{\linewidth}{@{}P{3cm}LL@{}}
+\toprule
+\textbf{Critère} & \textbf{Agent unique} & \textbf{Multi-agent} \\
+\midrule
+Appels au LLM & peu nombreux & plus nombreux : chaque spécialiste raisonne et rédige \\
+Vision d'ensemble & l'agent voit directement toutes les sources & l'orchestrateur ne voit que des synthèses \\
+Consignes & longues : elles couvrent tous les outils & courtes et spécialisées \\
+Évolution & chaque outil alourdit le même contexte & un nouvel agent s'ajoute sans toucher aux autres \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Avec trois sources seulement, des consignes uniques restent courtes, et le coût est déterminant : le
+compte Groq gratuit utilisé est limité à 100~requêtes par jour et à \num{8000}~tokens par minute pour
+chaque modèle. L'agent unique a donc été retenu comme architecture principale. La seconde a été réalisée
+ensuite pour vérifier ce choix par la mesure (section~\ref{sec:multi}).
+La mesure confirme le surcoût en appels, environ deux fois plus élevé ; avec un petit modèle, elle
+donne aussi un léger avantage de qualité au multi-agent.
+
+\section{Organisation du code}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Modules principaux.}
+\label{tab:modules}
+\begin{tabularx}{\linewidth}{@{}P{4.3cm}L@{}}
+\toprule
+\textbf{Module} & \textbf{Rôle} \\
+\midrule
+\code{src/} & Chaîne documentaire reprise du projet précédent : chargement, nettoyage, découpage, embeddings, index, recherche \\
+\code{sql/} & Schéma de la base, script de création et d'alimentation \\
+\code{agentic/outils.py} & Outils Documents, SQL et Web \\
+\code{agentic/base\_sql.py} & Exécution SQL en lecture seule \\
+\code{agentic/graphe.py} & Constructeur du graphe : agent, outils, vérification, sortie \\
+\code{agentic/agents.py} & Agent unique, orchestrateur et agents spécialisés \\
+\code{agentic/garde\_fous.py} & Contrôles d'entrée et de sortie \\
+\code{agentic/llm.py} & Accès au LLM : quotas, erreurs, mesure des tokens et des durées \\
+\code{agentic/graphique.py} & Outil de l'agent graphique \\
+\code{agentic/rag\_classique.py} & RAG du projet précédent, mesuré dans les mêmes conditions \\
+\code{evaluation/} & Questions, campagnes de mesure, notation, tests fonctionnels \\
+\code{mcp\_server.py}, \code{app.py} & Serveur MCP et interface Streamlit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Un seul constructeur de graphe sert à tous les agents : seuls changent les outils, les consignes et
+quelques options. Les deux architectures partagent ainsi les mêmes garde-fous, la même vérification et
+les mêmes mesures, ce qui rend leur comparaison équitable.
+
+\section{Choix techniques}
+
+Python~3.13, LangChain et LangGraph (agents), Groq avec \code{openai/gpt-oss-120b} (LLM par défaut),
+ChromaDB et \code{multilingual-e5-small}~\cite{wang2024} (documents), SQLite (base relationnelle),
+DuckDuckGo par la bibliothèque \code{ddgs} (Web, sans clé), Matplotlib (graphiques), Streamlit
+(interface) et le SDK officiel MCP.
+
+% =====================================================================
+\chapter{Sources d'information}
+\label{ch:sources}
+
+\section{Documents}
+
+La base documentaire est celle du projet précédent, sans modification : quatre articles arXiv sous
+licence CC~BY~4.0 (39~pages), découpés en 197~passages de \num{1000}~caractères au plus et indexés
+dans ChromaDB. L'outil renvoie les huit passages les plus proches, avec leur fichier et leur page.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Articles du corpus.}
+\label{tab:corpus}
+\begin{tabularx}{\linewidth}{@{}LP{4.6cm}r@{}}
+\toprule
+\textbf{Article} & \textbf{Sujet} & \textbf{Pages} \\
+\midrule
+Hewitt et Karakuş, 2023~\cite{hewitt2023} & Expected goals & 16 \\
+Bartels et al., 2024 (SoccerGuard)~\cite{bartels2024} & Prédiction des blessures & 9 \\
+Solberg et al., 2024 (PlayerTV)~\cite{solberg2024} & Suivi vidéo des joueurs & 9 \\
+Ide et al., 2025~\cite{ide2025} & Tactique des passes & 5 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Une différence avec le RAG classique : l'agent rédige directement sa requête en anglais, langue des
+articles. L'appel au LLM qui servait à traduire la question disparaît.
+
+\section{Base SQL}
+
+\paragraph{Contenu} La base prolonge le thème des articles : elle contient les tirs réels, avec leur
+valeur d'expected goals (xG), de la Coupe du monde 2022 et de la CAN~2023, soit 51~équipes, 116~matchs
+et \num{2637}~tirs. Elle comporte trois tables et quatre clés étrangères (figure~\ref{fig:schema}), ainsi qu'une
+vue \code{resultats\_equipe}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[table/.style={draw=diagmarque, fill=diagclair, rounded corners=3pt, align=left,
+    font=\ttfamily\scriptsize, inner sep=6pt, text=diagencre}]
+  \node[table] (e) {\textbf{\normalsize equipes}\\[2pt]id \textrm{(clé)}\\nom};
+  \node[table, right=3.1cm of e] (m) {\textbf{\normalsize matchs}\\[2pt]id \textrm{(clé)}\\competition, date, phase, stade\\
+    equipe\_domicile\_id\\equipe\_exterieur\_id\\buts\_domicile, buts\_exterieur};
+  \node[table, below=1.2cm of m] (t) {\textbf{\normalsize tirs}\\[2pt]id \textrm{(clé)}\\match\_id, equipe\_id\\
+    joueur, minute, xg, but, resultat\\type, partie\_corps, sous\_pression, x, y};
+  \draw[fleche] ([yshift=5pt]m.west) -- node[etiquette, above] {domicile} ([yshift=5pt]e.east);
+  \draw[fleche] ([yshift=-7pt]m.west) -- node[etiquette, below] {extérieur} ([yshift=-7pt]e.east);
+  \draw[fleche] (t.north) -- node[etiquette, right] {match\_id} (m.south);
+  \draw[fleche] (t.west) -| node[etiquette, pos=0.25, below] {equipe\_id} (e.south);
+\end{tikzpicture}
+\caption{Schéma relationnel. Chaque flèche est une clé étrangère.}
+\label{fig:schema}
+\end{figure}
+
+\paragraph{Alimentation} Le script \code{sql/creer\_base.py} télécharge les fichiers JSON officiels,
+traduit les libellés en français, exclut les séances de tirs au but et contrôle les clés étrangères. La
+base a été vérifiée sur des faits connus : 172~buts au Mondial 2022, dont 8 de Kylian Mbappé, et 119~buts
+à la CAN~2023.
+
+\paragraph{Licence} Les données StatsBomb~\cite{statsbomb} sont gratuites pour la recherche, mais leur
+redistribution est interdite. Le dépôt public contient donc le schéma et le script, pas le fichier de la
+base, qui se reconstruit à l'identique avec une seule commande.
+
+\begin{center}\includegraphics[width=4cm]{captures/statsbomb.png}\end{center}
+
+\paragraph{Génération des requêtes} L'agent reçoit le schéma commenté et écrit lui-même la requête.
+Aux premiers essais, la distinction entre équipe à domicile et à l'extérieur produisait des jointures
+fausses et jusqu'à trois tentatives. La vue \code{resultats\_equipe}, qui donne une ligne par équipe et
+par match, a ramené la même question à une seule requête de quelques mots.
+
+\paragraph{Lecture seule} Trois protections se cumulent :
+\begin{enumerate}
+  \item le fichier est ouvert en mode lecture seule ;
+  \item un \emph{authorizer} SQLite n'autorise que les lectures sur les tables du projet : c'est le
+        moteur qui refuse, et non un filtre de mots-clés facile à contourner ;
+  \item la durée est limitée à 5~secondes et le résultat à 30~lignes.
+\end{enumerate}
+
+\section{Recherche Web}
+
+L'outil Web interroge DuckDuckGo et renvoie cinq extraits avec leur titre et leur adresse. Il couvre ce
+que les deux autres sources ignorent : l'actualité, les clubs, les autres compétitions. Ces extraits
+viennent de l'extérieur : ils sont présentés au LLM comme des \emph{données}, et ses consignes lui
+interdisent de suivre une instruction qu'ils contiendraient.
+
+% =====================================================================
+\chapter{Agents, outils et fiabilité}
+\label{ch:agents}
+
+\section{Outils}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Outils de l'agent unique.}
+\label{tab:outils}
+\begin{tabularx}{\linewidth}{@{}P{3.6cm}P{3.4cm}L@{}}
+\toprule
+\textbf{Outil} & \textbf{Argument} & \textbf{Usage indiqué au LLM} \\
+\midrule
+\code{chercher\_documents} & requête en anglais & définitions, méthodes, résultats d'études \\
+\code{interroger\_sql} & requête \code{SELECT} & chiffres de la Coupe du monde 2022 et de la CAN~2023 \\
+\code{rechercher\_web} & requête courte & actualité, clubs, autres compétitions \\
+\code{demander\_graphique} & demande en français & graphique ou carte des tirs, sur demande explicite \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Le choix n'est jamais codé : c'est le LLM qui lit la description des outils et décide. Il peut en appeler
+plusieurs à la fois, ce qui économise des allers-retours.
+
+\section{Citations}
+
+Chaque résultat reçoit un numéro : \code{[D1]} pour un document, \code{[S1]} pour une requête SQL,
+\code{[W1]} pour une page Web. Les numéros sont uniques pour toute la question, même quand plusieurs
+agents interviennent. À la sortie, un numéro inconnu est supprimé : l'utilisateur ne voit que des sources
+réellement consultées.
+
+\section{État et mémoire}
+
+L'état du graphe contient la question, les messages, les sources, le journal et le relevé des appels au
+LLM. Il est remis à zéro à chaque question, sauf l'\textbf{historique} : les quatre derniers échanges sont
+conservés par le \emph{checkpointer} de LangGraph et transmis à l'agent. Seules la question et la réponse
+finale sont gardées, sans les résultats des outils, pour limiter le nombre de tokens.
+
+\section{Reformulation}
+
+Quand un outil échoue ou ne trouve rien, son message l'explique (« aucune ligne, vérifie les filtres »)
+et invite à reformuler. L'agent corrige sa requête ou change de source. Une recherche strictement
+identique n'est pas exécutée deux fois.
+
+\section{Vérification des réponses}
+
+La vérification suit deux étapes :
+\begin{enumerate}
+  \item un contrôle \textbf{sans LLM} : une réponse qui ne cite aucune source est renvoyée à l'agent ;
+  \item un contrôle \textbf{par le LLM}, qui reçoit la question, la réponse et le texte des seules sources
+        citées. Il rend un verdict JSON : valide ou non, problème, conseil.
+\end{enumerate}
+En cas de rejet, l'agent reçoit le problème et le conseil, puis corrige ou cherche à nouveau. Une seule
+correction est permise, pour borner le coût.
+
+\begin{encadre}[Exemple observé pendant le développement]
+À la question « Combien de buts la Tunisie a-t-elle marqués à la CAN~2023, et contre qui ? », l'agent
+(\code{qwen3.8-27b}) avait écrit que la Tunisie s'était \emph{inclinée} 0-0 contre l'Afrique du Sud. La
+vérification a relevé la contradiction et la réponse finale parle bien d'un match nul.
+\end{encadre}
+
+\section{Garde-fous}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Garde-fous mis en place.}
+\label{tab:gardefous}
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}LP{4.6cm}@{}}
+\toprule
+\textbf{Niveau} & \textbf{Risque} & \textbf{Protection} \\
+\midrule
+Entrée & contournement des consignes, demande de clé, ordre SQL d'écriture & motifs reconnus, blocage sans appel au LLM \\
+Entrée & question vide ou trop longue & limite de \num{1000}~caractères \\
+Périmètre & sujet étranger au football & refus du LLM par une phrase imposée, sans outil \\
+Outils & écriture ou lecture hors des tables & \emph{authorizer} SQLite \\
+Outils & instructions cachées dans une page Web & contenu traité comme des données \\
+Sortie & citation inventée, clé API & suppression ou masquage automatique \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Erreurs et limites}
+
+\begin{itemize}
+  \item \textbf{Itérations} : six décisions au plus par question, trois pour un agent spécialisé. À la
+        dernière, l'agent doit répondre avec ce qu'il a et signaler ce qui manque.
+  \item \textbf{Outils} : une erreur devient un message pour l'agent, jamais un arrêt du programme.
+  \item \textbf{Limite par minute de Groq} : le système attend le délai indiqué, et mesure cette attente
+        à part pour ne pas fausser les temps de réponse.
+  \item \textbf{Quota journalier} : un message clair propose un autre modèle, dont le quota est distinct.
+  \item \textbf{Contexte trop long} : les plus anciens résultats d'outils sont raccourcis.
+\end{itemize}
+
+\section{Traçabilité}
+
+Chaque nœud ajoute une ligne au journal : décision (outil et arguments), observation (sources ou erreur,
+durée), vérification, garde-fou. Pour chaque appel au LLM sont aussi relevés le rôle, le modèle, les
+tokens et la durée. L'interface affiche ce journal en direct, puis le garde sous chaque réponse.

@@ -1,0 +1,6 @@
+[
+  {"fichier": "expected_goals.pdf", "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)", "auteurs": "J. H. Hewitt, O. Karakuş", "annee": 2023, "url": "https://arxiv.org/abs/2301.13052v2", "licence": "CC BY 4.0"},
+  {"fichier": "soccerguard_blessures.pdf", "titre": "SoccerGuard: Investigating Injury Risk Factors for Professional Soccer Players with Machine Learning", "auteurs": "F. Bartels, L. Xing, C. Midoglu, M. Boeker, T. Kirsten, P. Halvorsen", "annee": 2024, "url": "https://arxiv.org/abs/2411.08901v1", "licence": "CC BY 4.0"},
+  {"fichier": "playertv_suivi_video.pdf", "titre": "PlayerTV: Advanced Player Tracking and Identification for Automatic Soccer Highlight Clips", "auteurs": "H. M. Solberg, M. H. Sarkhoosh, S. Gautam, S. S. Sabet, P. Halvorsen, C. Midoglu", "annee": 2024, "url": "https://arxiv.org/abs/2407.16076v1", "licence": "CC BY 4.0"},
+  {"fichier": "tactique_passes.pdf", "titre": "Interpretable Low-Dimensional Modeling of Spatiotemporal Agent States for Decision Making in Football Tactics", "auteurs": "K. Ide, T. Someya, K. Kawaguchi, K. Fujii", "annee": 2025, "url": "https://arxiv.org/abs/2506.16696v1", "licence": "CC BY 4.0"}
+]

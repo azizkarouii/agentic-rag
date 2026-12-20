@@ -1,0 +1,26 @@
+# Secrets : ne jamais publier
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Généré localement
+.venv/
+__pycache__/
+.pytest_cache/
+chroma_db/
+graphiques/
+
+# Données StatsBomb : leur licence interdit la redistribution.
+# La base se reconstruit avec : python sql/creer_base.py
+sql/cache/
+*.db
+
+# Documents du cours
+Cahier_des_charges*.pdf
+
+# Compilation LaTeX
+rapport/build/
+rapport/*.aux
+rapport/*.log
+rapport/*.toc
+rapport/*.out

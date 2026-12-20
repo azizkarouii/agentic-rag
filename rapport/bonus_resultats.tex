@@ -1,0 +1,53 @@
+\subsection{Comparaison avec l'agent unique}
+
+Les deux architectures ont reçu les mêmes cinq questions, avec le même modèle, \code{gpt-oss-20b}, plus petit
+que celui des autres campagnes : il fallait un quota séparé, et un modèle moins fort fait mieux ressortir
+les écarts.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Agent unique et multi-agent, 5~questions (\code{gpt-oss-20b}).}
+\label{tab:architectures}
+\tableauarchitectures
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\qualitearchitectures
+
+\medskip
+\coutarchitectures
+\caption{Qualité (en haut) et coût (en bas) des deux architectures.}
+\label{fig:architectures}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Détail par question, deux architectures. L'astérisque signale une hallucination selon le juge.}
+\label{tab:detailarchi}
+\setlength{\tabcolsep}{4pt}
+\detailarchitectures
+\end{table}
+
+\paragraph{Qualité} Le multi-agent obtient de meilleures notes, mais l'écart tient à deux questions :
+\begin{itemize}
+  \item \textbf{S1} : l'agent SQL spécialisé écrit la bonne requête (xG de tous les tirs, 4,23), quand
+        l'agent unique ne somme que les tirs marqués (2,41). Des consignes courtes, centrées sur la base,
+        aident ici le petit modèle ;
+  \item \textbf{M2} : la recherche Web de l'agent unique est tombée en panne. Il a alors refusé toute la
+        question, alors qu'il avait déjà trouvé le but de la Tunisie. Le multi-agent a bien eu sa
+        réponse Web, mais la vérification l'a écartée (section~\ref{sec:limites}). Cette différence vient
+        d'une panne et non de l'architecture.
+\end{itemize}
+Sur W1, M1 et T1, les deux architectures répondent juste.
+
+\paragraph{Coût} Le multi-agent fait plus de deux fois plus d'appels au LLM (8,6 contre 4,0) et met
+40~\% de temps en plus. Ses tokens n'augmentent pourtant que de 19~\% : chaque spécialiste ne relit que les
+résultats de son propre outil, et l'orchestrateur ne reçoit que des synthèses courtes. Sur T1, qui
+mobilise les trois spécialistes, il atteint 16~appels et 14~s.
+
+\paragraph{Conclusion} Sur cet échantillon, le multi-agent est plus juste et ne coûte guère plus en tokens.
+Mais il épuise le quota de requêtes deux fois plus vite, et son avantage repose sur une seule question
+réellement due à l'architecture. L'agent unique reste donc l'architecture par défaut ; le multi-agent est
+proposé comme option dans l'interface. Avec un quota payant, ou avec un petit modèle, il pourrait devenir le
+meilleur choix.

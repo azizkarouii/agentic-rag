@@ -1,0 +1,44 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+\section{Bilan}
+
+Ce projet transforme le RAG classique du mini-projet précédent en un assistant agentique construit avec
+LangChain et LangGraph. L'agent choisit lui-même entre trois sources : les articles déjà indexés, une base
+SQLite construite à partir des données ouvertes de StatsBomb (Coupe du monde 2022 et CAN~2023), et le Web.
+Il reformule ses recherches quand elles échouent, fait vérifier sa réponse avant de la rendre et garde la
+mémoire de la conversation. Il cite chaque fait, reste limité par un nombre maximal d'itérations et applique
+des garde-fous : périmètre, injections, lecture seule de la base.
+
+Les mesures montrent que l'approche agentique a un prix. À sources identiques, elle trouve tous les faits
+attendus au lieu de 70~\%, mais consomme près de cinq fois plus de tokens. Avec SQL et le Web, elle répond à
+des questions que le RAG classique ne pouvait que refuser : 78~\% des faits attendus contre 14~\%.
+
+En travaux supplémentaires, le projet ajoute un serveur MCP, un agent graphique qui produit des diagrammes
+et des cartes de tirs, et une architecture multi-agent, mesurée face à l'agent unique.
+
+\section{Limites}
+
+\begin{itemize}
+  \item Le modèle peut opposer sa propre date de connaissances aux sources récentes, comme sur la finale
+        de 2026.
+  \item La vérification contrôle qu'une réponse est fidèle à ses sources, pas qu'une requête SQL calcule la
+        bonne chose.
+  \item Après une panne, l'agent peut renoncer à toute la réponse au lieu de rendre la partie trouvée.
+  \item La recherche Web dépend d'un service gratuit, parfois indisponible.
+  \item L'évaluation porte sur 16~questions, posées une fois, et repose sur un juge LLM ; le quota gratuit
+        de Groq a limité son ampleur.
+\end{itemize}
+
+\section{Perspectives}
+
+\begin{itemize}
+  \item Donner la date du jour au vérificateur, et confirmer un refus « hors périmètre » par un contrôle
+        simple avant de le rendre.
+  \item Faire relire les requêtes SQL par une étape dédiée, ou fournir à l'agent des exemples de requêtes
+        justes pour les calculs courants.
+  \item Rendre la partie trouvée d'une réponse en signalant ce qui manque, plutôt que de tout refuser.
+  \item Ajouter une seconde source Web et privilégier les pages récentes.
+  \item Étendre la base à d'autres compétitions StatsBomb et reprendre l'évaluation sur plus de questions,
+        avec plusieurs exécutions et une notation humaine.
+\end{itemize}

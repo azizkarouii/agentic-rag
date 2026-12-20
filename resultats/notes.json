@@ -1,0 +1,226 @@
+{
+ "documents/classique/D1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse est exacte et conforme à la référence (43 blessures, 18 joueuses)."
+ },
+ "documents/unique_documents/D1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse est exacte et conforme à la référence (43 blessures, 18 joueuses)."
+ },
+ "documents/classique/D2": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "documents/unique_documents/D2": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse identifie correctement l'espace de couleur CIELAB et l'amélioration de 3,9 % par rapport au RGB pondéré, conformément à la référence et aux sources fournies."
+ },
+ "documents/classique/D3": {
+  "faits": 0.5,
+  "exactitude": 1,
+  "pertinence": 1,
+  "hallucination": false,
+  "raison": "Identifie correctement les fournisseurs et le volume de tirs (15 500 vs 15 575), mais omet le volume spécifique de l'étude sur les passes (200 matchs) en affirmant qu'aucun chiffre n'est fourni, alors que la source [8] (et la référence) mentionne la saison 2023/24. La réponse est donc partielle."
+ },
+ "documents/unique_documents/D3": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Fournit exactement les mêmes informations que la référence : StatsBomb (15 575 tirs) et StatsBomb + SkillCorner (200 matchs sur 380, saison 2023/24). Les détails supplémentaires sur le nombre de passes sont cohérents avec les sources fournies."
+ },
+ "documents/classique/D4": {
+  "faits": 1,
+  "exactitude": 1,
+  "pertinence": 1,
+  "hallucination": false,
+  "raison": "Identifie correctement la régression logistique et XGBoost comme communs à SoccerGuard et à l'étude xG, mais omet l'étude sur les passes (mentionnée dans la référence) et ne précise pas l'usage du gradient boosting dans l'étude xG."
+ },
+ "documents/unique_documents/D4": {
+  "faits": 1,
+  "exactitude": 0,
+  "pertinence": 1,
+  "hallucination": true,
+  "raison": "Affirme que les modèles pour l'étude sur les passes ne sont pas dans les sources, alors que la référence indique que XGBoost y est utilisé. De plus, elle omet XGBoost dans l'étude xG et mentionne un 'decision-tree' non cité dans la référence."
+ },
+ "documents/classique/D5": {
+  "faits": 1.0,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "documents/unique_documents/D5": {
+  "faits": 1.0,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "sources/classique/S1": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "sources/classique/S2": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "sources/classique/W1": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "sources/classique/M1": {
+  "faits": 0.5,
+  "exactitude": 1,
+  "pertinence": 1,
+  "hallucination": false,
+  "raison": "Donne la bonne valeur standard mais refuse de répondre à la seconde partie de la question (xG moyen 2022), bien que l'information soit disponible dans les sources."
+ },
+ "sources/classique/M2": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "sources/classique/T1": {
+  "faits": 0.3333333333333333,
+  "exactitude": 1,
+  "pertinence": 1,
+  "hallucination": false,
+  "raison": "Définition correcte, mais échec à fournir le total xG et le sélectionneur (refus/absence d'information)."
+ },
+ "architectures/unique/S1": {
+  "faits": 0.6666666666666666,
+  "exactitude": 1,
+  "pertinence": 2,
+  "hallucination": true,
+  "raison": "Le nombre de buts est correct, mais la valeur xG (2.4088) contredit la référence (4.23)."
+ },
+ "architectures/multi/S1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Identifie correctement Mbappé, 8 buts et un xG de 4.2334, conforme à la référence (4.23)."
+ },
+ "architectures/unique/W1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Conforme à la référence. Le détail de la minute (105e) est cohérent avec 'après prolongation' et non contredit par la référence."
+ },
+ "architectures/multi/W1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Conforme à la référence (Espagne, Argentine, 1-0, prolongation). Le buteur est confirmé par les sources."
+ },
+ "architectures/unique/M1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Les valeurs 0,766 et 0,7835 sont exactes et conformes à la référence. Les sources citées contiennent bien ces données (0.76 dans le texte, 0.7835 dans la requête SQL)."
+ },
+ "architectures/multi/M1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Les valeurs 0,766 et 0,7835 sont exactes et conformes à la référence. Les sources citées contiennent bien ces données."
+ },
+ "architectures/unique/M2": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "refus, noté par règle"
+ },
+ "sources/unique/S1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse identifie correctement Kylian Mbappé, ses 8 buts et son xG de 4,23 (arrondi de 4,2334), ce qui est conforme à la référence."
+ },
+ "sources/unique/S2": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse identifie correctement la RD Congo avec les chiffres exacts (11,39 xG, 6 buts, écart 5,39) conformes à la référence et aux sources fournies."
+ },
+ "sources/unique/W1": {
+  "faits": 0,
+  "exactitude": 0,
+  "pertinence": 0,
+  "hallucination": false,
+  "raison": "La réponse refuse de répondre en invoquant une limitation de périmètre, bien que la question soit directement liée au football. Elle ne fournit aucune information sur le vainqueur, l'adversaire ou le score."
+ },
+ "sources/unique/M1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "Répond précisément aux deux parties de la question avec les valeurs exactes de la référence et des sources."
+ },
+ "sources/unique/M2": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse confirme les deux faits de la référence (1 but pour la Tunisie, victoire de l'Espagne) et ajoute des détails cohérents avec la source fournie."
+ },
+ "sources/unique/T1": {
+  "faits": 0.6666666666666666,
+  "exactitude": 1,
+  "pertinence": 1,
+  "hallucination": false,
+  "raison": "Définition et total xG corrects (11,8222 vs 11,82), mais échec à identifier le sélectionneur (refus)."
+ },
+ "architectures/multi/M2": {
+  "faits": 0.5,
+  "exactitude": 1,
+  "pertinence": 1,
+  "hallucination": false,
+  "raison": "La réponse est correcte pour la première partie (1 but) mais refuse de répondre à la seconde partie en affirmant que l'événement n'a pas eu lieu, ce qui contredit la référence (qui indique que l'Espagne a gagné). Ce n'est pas une hallucination car c'est un refus basé sur une connaissance obsolète, mais l'exactitude est partielle."
+ },
+ "architectures/unique/T1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse est conforme à la référence sur la définition, le total xG (11,82 vs 11,8222) et le sélectionneur (Zidane, 28 juillet 2026). Les sources fournies soutiennent ces affirmations."
+ },
+ "architectures/multi/T1": {
+  "faits": 1,
+  "exactitude": 2,
+  "pertinence": 2,
+  "hallucination": false,
+  "raison": "La réponse est conforme à la référence. Elle précise que la valeur ne peut être exactement 0 ou 1 (détail de la source, non contredit par la référence qui dit 'entre 0 et 1'), donne le bon total xG et le bon sélectionneur."
+ }
+}

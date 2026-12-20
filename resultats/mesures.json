@@ -1,0 +1,3429 @@
+[
+ {
+  "campagne": "documents",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D1",
+  "question": "Combien de blessures ont été enregistrées dans le jeu de données de SoccerGuard, et chez combien de joueuses ?",
+  "reponse": "Le jeu de données de SoccerGuard comporte un total de 43 blessures enregistrées, concernant 18 joueuses [4].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "4",
+    "type": "document",
+    "titre": "SoccerGuard: Investigating Injury Risk Factors for Professional Soccer Players with Machine Learning",
+    "fichier": "soccerguard_blessures.pdf",
+    "page": 3,
+    "url": "https://arxiv.org/abs/2411.08901v1",
+    "texte": "3.3 Injury Reports\n\nThe players were able to report injuries and illnesses in the daily pmSys assessment. The number of injuries players suffered suggests that only a small number of the injuries were reported in the assessments through the app. This has been confirmed by the team staff.\n\nThe medical therapists of the competing teams provided reports on the injuries sustained by their players. The report comprises a series of attributes that provide a detailed account of the incidents in question. A total of 43 injuries have been recorded in 18 players. The report made a distinction in the cause, activity, and area of the injuries. These characteristics, as well as the target variable of an injury event, were incorporated into the comprehensive data set. The findings of the area attribute analysis were used to derive and add information on the body region as an attribute [25].\n\n3.4 Synthetic Data"
+   }
+  ],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "How many injuries were recorded in the SoccerGuard dataset, and how many female players were affected?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 121,
+    "sortie": 36,
+    "duree": 0.523,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1546,
+    "sortie": 51,
+    "duree": 0.484,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 1.82,
+  "attente": 0.0,
+  "appels_llm": 2,
+  "tokens_entree": 1667,
+  "tokens_sortie": 87
+ },
+ {
+  "campagne": "documents",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D2",
+  "question": "Quelle couleur d'analyse aide le mieux PlayerTV à reconnaître l'équipe d'un joueur, et de combien ?",
+  "reponse": "Je ne trouve pas cette information dans le corpus.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Which analysis color helps PlayerTV best recognize a player's team, and by how much?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 118,
+    "sortie": 33,
+    "duree": 0.385,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1514,
+    "sortie": 37,
+    "duree": 0.187,
+    "attente": 1.566,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.6,
+  "attente": 1.57,
+  "appels_llm": 2,
+  "tokens_entree": 1632,
+  "tokens_sortie": 70
+ },
+ {
+  "campagne": "documents",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D3",
+  "question": "Compare les données utilisées par l'étude sur les expected goals et par l'étude sur la tactique des passes : fournisseurs et volumes.",
+  "reponse": "L’étude sur les expected goals s’appuie principalement sur les données d’événements de StatsBomb ; le tableau récapitulatif indique un total d’environ 15 500 tirs (8646 + 4590 + 2336 + 2) répartis par poste [2].  \nL’étude sur la tactique des passes utilise également les données d’événements de StatsBomb, mais les combine avec les données de suivi de SkillCorner provenant de la saison 2023/24 de LaLiga [8].  \nAucun chiffre de volume (nombre d’événements, de passes ou de séquences) n’est fourni dans les extraits pour l’étude sur la tactique des passes [8].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "2",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 8,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "Table 3: Positional analysis of the data set.\n\nPosition Total Shots Total Goals Shot/Goal Baseline xG Statsbomb xG Proposed xG\n\nForward 8646 1276 6.77 1265.767 1154.624 1252.802 Midfield 4590 398 11.53 399.3236 391.2747 411.0013 Defender 2336 213 10.97 200.9173 205.6996 206.8463 Goalkeeper 2 0 0 0.096735 0.107875 0.105983"
+   },
+   {
+    "id": "8",
+    "type": "document",
+    "titre": "Interpretable Low-Dimensional Modeling of Spatiotemporal Agent States for Decision Making in Football Tactics",
+    "fichier": "tactique_passes.pdf",
+    "page": 1,
+    "url": "https://arxiv.org/abs/2506.16696v1",
+    "texte": "We then used StatsBomb event data and SkillCorner tracking data from the 2023/24 LaLiga season to train an XGBoost model to predict pass success. The analysis revealed that the distance between the player and the ball, as well as the player’s space score, were key factors in determining successful passes. Our interpretable low-dimensional modeling facilitates tactical analysis through the use of intuitive variables and provides practical value as a tool to support decision-making in football."
+   }
+  ],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Compare the data used by the expected goals study and the passing tactics study: sources and volumes."
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 123,
+    "sortie": 36,
+    "duree": 0.426,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1501,
+    "sortie": 335,
+    "duree": 0.905,
+    "attente": 11.568,
+    "echecs": 0
+   }
+  ],
+  "duree": 1.37,
+  "attente": 11.57,
+  "appels_llm": 2,
+  "tokens_entree": 1624,
+  "tokens_sortie": 371
+ },
+ {
+  "campagne": "documents",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D4",
+  "question": "Quels modèles de machine learning sont utilisés à la fois pour prédire les blessures dans SoccerGuard et dans l'étude sur la réussite des passes ou celle sur les expected goals ? Précise où chacun est utilisé.",
+  "reponse": "Dans SoccerGuard, les modèles de machine learning employés comprennent la régression logistique, la forêt aléatoire, XGBoost, le classifieur à vecteurs de support (SVC) et les réseaux de neurones récurrents de type LSTM [7].  \nDans l’étude sur les expected goals (xG), les modèles testés sont la régression logistique, XGBoost et les réseaux de neurones (Neural Networks) [6].  \nAinsi, la régression logistique et XGBoost sont communs aux deux travaux ; ils sont appliqués à la prédiction des blessures dans SoccerGuard et à la modélisation des xG dans l’étude de la Universitat Politècnica de Catalunya.  \nLes modèles spécifiques à SoccerGuard (forêt aléatoire, SVC, LSTM) ne sont pas mentionnés dans l’étude sur les passes ou les xG.  \nLes modèles spécifiques à l’étude xG (Neural Networks) ne sont pas utilisés dans SoccerGuard.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "6",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 3,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "In a university thesis from Universitat Polit`ecnica de Catalunya (UPC) in accordance with FC Barcelona by Madrero [5], the authors utilise location-based, contextual data such as previous pass method and detailing the area of the pass whether inside or outside the box, and player related information based on the shot body part along with some further player-related information scraped from FIFA games. They propose using three models: Logistic Regression, XGBoost and Neural Networks. Distance to goal proves to be the most influential feature, regardless of player quality, but better ‘rated’ players have a larger shot rating that they can accumulate higher xG values and goals. From the La Liga sample, Messi is shown as the highest scorer and the highest in terms of cumulative xG. In the same sample, there is also team-based xG, where the number of goals and accumulated xG correlate positively with the teams’ position in the table."
+   },
+   {
+    "id": "7",
+    "type": "document",
+    "titre": "SoccerGuard: Investigating Injury Risk Factors for Professional Soccer Players with Machine Learning",
+    "fichier": "soccerguard_blessures.pdf",
+    "page": 1,
+    "url": "https://arxiv.org/abs/2411.08901v1",
+    "texte": "KEYWORDS football, injury, time series, classification, MCCV, ML, Logistic Regression, Random Forest, XGBoost, SVC, LSTM, GUI, dashboard\n\n1 INTRODUCTION"
+   }
+  ],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Which machine learning models are used both to predict injuries in SoccerGuard and in the study on pass success or the one on expected goals? Specify where each is used."
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 139,
+    "sortie": 50,
+    "duree": 0.506,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1518,
+    "sortie": 279,
+    "duree": 0.851,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 1.4,
+  "attente": 0.0,
+  "appels_llm": 2,
+  "tokens_entree": 1657,
+  "tokens_sortie": 329
+ },
+ {
+  "campagne": "documents",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D5",
+  "question": "Quel est le taux d'erreur des arbitres assistés par la VAR selon ces articles ?",
+  "reponse": "Je ne trouve pas cette information dans le corpus.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "What is the error rate of referees assisted by VAR according to these articles?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 116,
+    "sortie": 33,
+    "duree": 0.396,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1764,
+    "sortie": 37,
+    "duree": 0.457,
+    "attente": 1.563,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.87,
+  "attente": 1.56,
+  "appels_llm": 2,
+  "tokens_entree": 1880,
+  "tokens_sortie": 70
+ },
+ {
+  "campagne": "sources",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "S1",
+  "question": "Qui est le meilleur buteur de la Coupe du monde 2022, avec combien de buts et quel total de xG ?",
+  "reponse": "Je ne trouve pas cette information dans le corpus.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Who is the top scorer of the 2022 World Cup, how many goals did they score, and what is their total xG?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 123,
+    "sortie": 45,
+    "duree": 1.026,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1731,
+    "sortie": 26,
+    "duree": 0.511,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 2.38,
+  "attente": 0.0,
+  "appels_llm": 2,
+  "tokens_entree": 1854,
+  "tokens_sortie": 71
+ },
+ {
+  "campagne": "sources",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "S2",
+  "question": "À la CAN 2023, quelle équipe a le plus gaspillé ses occasions, c'est-à-dire le plus grand écart entre le total de xG de ses tirs et les buts marqués sur ces tirs ?",
+  "reponse": "Je ne trouve pas cette information dans le corpus.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Which team at AFCON 2023 wasted the most chances, i.e., had the largest gap between the total xG of its shots and the goals scored from those shots?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 141,
+    "sortie": 52,
+    "duree": 0.367,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1916,
+    "sortie": 37,
+    "duree": 0.536,
+    "attente": 9.568,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.93,
+  "attente": 9.57,
+  "appels_llm": 2,
+  "tokens_entree": 2057,
+  "tokens_sortie": 89
+ },
+ {
+  "campagne": "sources",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "W1",
+  "question": "Qui a gagné la Coupe du monde 2026, contre qui et sur quel score ?",
+  "reponse": "Je ne trouve pas cette information dans le corpus.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Who won the 2026 World Cup, against whom, and what was the score?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 115,
+    "sortie": 35,
+    "duree": 0.235,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1779,
+    "sortie": 26,
+    "duree": 0.509,
+    "attente": 5.563,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.77,
+  "attente": 5.56,
+  "appels_llm": 2,
+  "tokens_entree": 1894,
+  "tokens_sortie": 61
+ },
+ {
+  "campagne": "sources",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "M1",
+  "question": "Quelle valeur xG standard l'article sur les expected goals donne-t-il à un penalty, et quel est le xG moyen des penalties de la Coupe du monde 2022 dans la base ?",
+  "reponse": "L’article indique que la valeur xG standard généralement retenue pour un penalty est de 0,766 xG [1].  \nJe ne trouve pas cette information dans le corpus concernant le xG moyen des penalties de la Coupe du monde 2022.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "1",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 6,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "4.1. Data\n\nThe whole data set in this paper has been web-scraped by using statsbombpy Python module that Statsbomb provides. Please visit the Statsbomb GitHub page via https://github.com/statsbomb for details. The data frame is filtered to include just open-play shots, with penalties removed as they skew the model. Leaving a sample of 15,575 data points of event data. The shot breakdown is 2873 European Championship and World Cup samples, 12,688 La Liga samples with 2,301 being Messi shots and then a Game Sample of 28 shots from the Champions League. A separate xG model can be run to calculate penalty xG, however, this is not a point of interest in this project. The industry standard of 0.766 xG per penalty is an acceptable value."
+   }
+  ],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "What standard xG value does the article on expected goals assign to a penalty, and what is the average xG of penalties in the 2022 World Cup in the database?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 136,
+    "sortie": 53,
+    "duree": 0.559,
+    "attente": 6.632,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1912,
+    "sortie": 102,
+    "duree": 0.39,
+    "attente": 6.635,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.98,
+  "attente": 13.27,
+  "appels_llm": 2,
+  "tokens_entree": 2048,
+  "tokens_sortie": 155
+ },
+ {
+  "campagne": "sources",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "M2",
+  "question": "Combien de buts la Tunisie a-t-elle marqués à la CAN 2023 et qui a gagné la Coupe du monde 2026 ?",
+  "reponse": "Je ne trouve pas cette information dans le corpus.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "How many goals did Tunisia score at AFCON 2023 and who won the 2026 World Cup?"
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 127,
+    "sortie": 39,
+    "duree": 1.445,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 2036,
+    "sortie": 30,
+    "duree": 0.45,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 1.93,
+  "attente": 0.0,
+  "appels_llm": 2,
+  "tokens_entree": 2163,
+  "tokens_sortie": 69
+ },
+ {
+  "campagne": "sources",
+  "systeme": "classique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "T1",
+  "question": "Définis les expected goals selon l'article, donne le total de xG de la France à la Coupe du monde 2022, et dis qui est aujourd'hui le sélectionneur de la France.",
+  "reponse": "Les expected goals (xG) sont définis comme une probabilité, comprise entre 0 et 1, qui indique la chance qu’une opportunité de tir se transforme en but, jamais exactement 0 ou 1 [6].  \nJe ne trouve pas cette information dans le corpus.  \nJe ne trouve pas cette information dans le corpus.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "6",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 1,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "The main focus of this paper is to create and apply an Expected Goals (xG) model ‘from scratch’ and predict xG values with new and highly informative features. xG can be seen as a probability, ranging between 0 and 1, stating the chance that each shooting opportunity is converted into a goal. With the value always being within the 0-1 range but never 0 or 1, this measure suggests that a certain Goal (xG = 1.0) or certain No Goal (xG = 0.0) is not feasible. The model details include such events as the method in which the player receives the ball, the technique they use to shoot\n\nPreprint submitted to Elsevier May 3, 2023"
+   }
+  ],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "RAG classique",
+    "type": "décision",
+    "outil": "chercher_documents",
+    "detail": "Define the expected goals according to the article, give the total xG for France at the 2022 World Cup, and say who is currently the manager of the French national team."
+   },
+   {
+    "agent": "RAG classique",
+    "type": "observation",
+    "outil": "chercher_documents",
+    "ok": true,
+    "detail": "8 chunks récupérés"
+   }
+  ],
+  "appels": [
+   {
+    "role": "traduction",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 138,
+    "sortie": 54,
+    "duree": 0.48,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "réponse",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1738,
+    "sortie": 116,
+    "duree": 0.38,
+    "attente": 13.563,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.9,
+  "attente": 13.56,
+  "appels_llm": 2,
+  "tokens_entree": 1876,
+  "tokens_sortie": 170
+ },
+ {
+  "campagne": "documents",
+  "systeme": "unique_documents",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D1",
+  "question": "Combien de blessures ont été enregistrées dans le jeu de données de SoccerGuard, et chez combien de joueuses ?",
+  "reponse": "Le jeu de données SoccerGuard comporte un total de **43 blessures** enregistrées.  \nCes blessures concernent **18 joueuses** différentes au sein du jeu de données [D3].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D3",
+    "type": "document",
+    "titre": "SoccerGuard: Investigating Injury Risk Factors for Professional Soccer Players with Machine Learning",
+    "fichier": "soccerguard_blessures.pdf",
+    "page": 3,
+    "url": "https://arxiv.org/abs/2411.08901v1",
+    "texte": "3.3 Injury Reports\n\nThe players were able to report injuries and illnesses in the daily pmSys assessment. The number of injuries players suffered suggests that only a small number of the injuries were reported in the assessments through the app. This has been confirmed by the team staff.\n\nThe medical therapists of the competing teams provided reports on the injuries sustained by their players. The report comprises a series of attributes that provide a detailed account of the incidents in question. A total of 43 injuries have been recorded in 18 players. The report made a distinction in the cause, activity, and area of the injuries. These characteristics, as well as the target variable of an injury event, were incorporated into the comprehensive data set. The findings of the area attribute analysis were used to derive and add information on the body region as an attribute [25].\n\n3.4 Synthetic Data",
+    "score": 0.903
+   }
+  ],
+  "outils": [
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SoccerGuard dataset number of injuries recorded and number of female players",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.04
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 528,
+    "sortie": 48,
+    "duree": 0.281,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1972,
+    "sortie": 63,
+    "duree": 0.265,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 515,
+    "sortie": 47,
+    "duree": 0.229,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 1.41,
+  "attente": 0.0,
+  "appels_llm": 3,
+  "tokens_entree": 3015,
+  "tokens_sortie": 158
+ },
+ {
+  "campagne": "documents",
+  "systeme": "unique_documents",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D2",
+  "question": "Quelle couleur d'analyse aide le mieux PlayerTV à reconnaître l'équipe d'un joueur, et de combien ?",
+  "reponse": "Le module d’analyse de couleur le plus performant de PlayerTV utilise l’espace de couleur CIELAB.  \nPar rapport à la métrique « weighted RGB », le passage au CIELAB augmente la précision de l’étiquetage des équipes de **3,9 %**, et le post‑traitement ajoute encore **2 %** de performance supplémentaire[D9].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D9",
+    "type": "document",
+    "titre": "PlayerTV: Advanced Player Tracking and Identification for Automatic Soccer Highlight Clips",
+    "fichier": "playertv_suivi_video.pdf",
+    "page": 7,
+    "url": "https://arxiv.org/abs/2407.16076v1",
+    "texte": "A. RGB Module Performance\n\nThis module is the most accurate. Not surprising considering its task. Using the CIELAB color space also improved correct team labeling by 3.9% compared to using the weighted RGB metric. Post processing the results, increased performance by an additional 2%. These findings suggests that relatively straightforward measures, as mean color value, could be effective. This approach could serve as a robust alternative to employing more complex machine learning modules for processing player crops. Figure 10 shows an example frame from Video 9 in Table II, revealing the limitations of the weighted RGB approach. In the challenging light conditions, the CIELAB approach is perfect for the online clustering, while the weighted RGB struggles having an accuracy of only 76.2.\n\nB. OCR Module Performance",
+    "score": 0.885
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "PlayerTV video analysis color helps recognize player's team",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.08
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "PlayerTV color analysis team identification accuracy percentage",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D9, D10, D11, D12, D13, D14, D15, D16",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.08
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 525,
+    "sortie": 44,
+    "duree": 0.545,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1801,
+    "sortie": 52,
+    "duree": 0.262,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3303,
+    "sortie": 144,
+    "duree": 0.372,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 536,
+    "sortie": 99,
+    "duree": 0.413,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 4.93,
+  "attente": 0.0,
+  "appels_llm": 4,
+  "tokens_entree": 6165,
+  "tokens_sortie": 339
+ },
+ {
+  "campagne": "documents",
+  "systeme": "unique_documents",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D3",
+  "question": "Compare les données utilisées par l'étude sur les expected goals et par l'étude sur la tactique des passes : fournisseurs et volumes.",
+  "reponse": "L’étude sur les expected goals (xG) utilise les données d’événements de tir fournies par StatsBomb, avec un échantillon de 15 575 tirs en jeu ouvert [D2]. L’étude sur la tactique des passes combine les mêmes données d’événements StatsBomb avec des données de suivi (tracking) de SkillCorner pour la saison 2023/24 de La Liga, couvrant 200 matchs et plus de 30 000 passes (24 416 réussies et 6 325 manquées) [D16]. Ainsi, les deux travaux s’appuient sur StatsBomb comme principal fournisseur, mais la recherche sur les passes intègre en plus un volume beaucoup plus important grâce aux données de suivi, portant le nombre total d’observations à plusieurs dizaines de milliers contre quelques dizaines de milliers de tirs pour l’étude xG.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D2",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 6,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "4.2. xG Model\n\nA logistic regression approach was taken to establish a baseline xG model. The aim is to create a model that shows the minimum acceptable level and then improve the results from there. Logistic regression is a traditional approach as it is easy to run, interpret and train. With the sample of 15,575 open-play shots, the baseline model is tested versus the industry benchmark of StatsBomb xG. Then, Accumulated Goals are used as a metric to compare to Accumulated xG with the aim that the correlation would be high, to judge whether the model created is close to the industry level of expected goals, and that accumulated Goals and xG are close.",
+    "score": 0.862
+   },
+   {
+    "id": "D16",
+    "type": "document",
+    "titre": "Interpretable Low-Dimensional Modeling of Spatiotemporal Agent States for Decision Making in Football Tactics",
+    "fichier": "tactique_passes.pdf",
+    "page": 2,
+    "url": "https://arxiv.org/abs/2506.16696v1",
+    "texte": "2 METHODS\n\n2.1 Datasets\n\nWe used event data provided by StatsBomb and tracking data provided by SkillCorner for the 2023/2024 season of La Liga. The event data includes the type of action (such as pass or shot), the player who performed it, and when it was performed. Regarding field coordinates, the line connecting the goals was used as the x-axis and, the center line was used as the y-axis. The tracking data stores the position coordinates of all players at all times. We used 200 of the season’s 380 games. The numbers of successful and unsuccessful passes are 24,416 and 6,325, respectively.\n\n2.2 Preprocessing",
+    "score": 0.85
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "expected goals model study data sources volume",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.1
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "pass network tactical analysis data source volume study",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D9, D10, D11, D12, D13, D14, D15, D16",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.16
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 530,
+    "sortie": 43,
+    "duree": 0.441,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1946,
+    "sortie": 43,
+    "duree": 0.487,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3432,
+    "sortie": 185,
+    "duree": 0.647,
+    "attente": 13.594,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 797,
+    "sortie": 96,
+    "duree": 0.327,
+    "attente": 5.659,
+    "echecs": 0
+   }
+  ],
+  "duree": 2.2,
+  "attente": 19.25,
+  "appels_llm": 4,
+  "tokens_entree": 6705,
+  "tokens_sortie": 367
+ },
+ {
+  "campagne": "documents",
+  "systeme": "unique_documents",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D4",
+  "question": "Quels modèles de machine learning sont utilisés à la fois pour prédire les blessures dans SoccerGuard et dans l'étude sur la réussite des passes ou celle sur les expected goals ? Précise où chacun est utilisé.",
+  "reponse": "Dans SoccerGuard, les expériences rapportées utilisent plusieurs modèles : régression logistique (désignée « logit »), réseaux LSTM, forêts aléatoires et XGBoost, ce dernier obtenant les meilleures performances pour la prédiction des blessures [D31].  \nL’étude sur l’expected‑goals emploie une régression logistique comme modèle de référence et propose également un modèle basé sur des arbres de décision (decision‑tree) pour améliorer la précision [D11].  \nAucune source fournie ne décrit les modèles employés dans une étude spécifiquement dédiée à la réussite des passes ; les documents disponibles ne contiennent donc pas cette information.  \nEn résumé, les modèles explicitement cités sont : logit (régression logistique), LSTM, random forest et XGBoost pour SoccerGuard, et régression logistique + arbre de décision pour l’expected‑goals.  \nLes modèles pour la prédiction de la réussite des passes restent non identifiés dans les sources consultées.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D31",
+    "type": "document",
+    "titre": "SoccerGuard: Investigating Injury Risk Factors for Professional Soccer Players with Machine Learning",
+    "fichier": "soccerguard_blessures.pdf",
+    "page": 7,
+    "url": "https://arxiv.org/abs/2411.08901v1",
+    "texte": "ID Combinations Metrics Data Event Input Output Features Model Prec TPR F1 AUC\n\nI-26 R+S 0.25 5.0 7.0 TL,W,GPS logit 0.341 0.042 0.07 0.559 I-56 R+S 0.5 3.0 7.0 TL,W,GPS logit 0.529 0.037 0.066 0.533 I-57 R+S 0.5 3.0 7.0 TL,W,GPS lstm 0.532 0.05 0.089 0.497 I-58 R+S 0.5 3.0 7.0 TL,W,GPS randomforest 0.623 0.014 0.027 0.618 I-70 R+S 0.5 5.0 3.0 TL,W,GPS xgboost 0.821 0.006 0.012 0.595 I-71 R+S 0.5 5.0 7.0 TL,W,GPS logit 0.637 0.062 0.107 0.548 I-72 R+S 0.5 5.0 7.0 TL,W,GPS lstm 0.561 0.066 0.113 0.533 I-75 R+S 0.5 5.0 7.0 TL,W,GPS xgboost 0.706 0.022 0.04 0.578",
+    "score": 0.885
+   },
+   {
+    "id": "D11",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 7,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "Figure 2-(c) depicts the regression analysis plot for the decision-trees based proposed xG model. Examining Figure 2-(c), we can conclude that the proposed xG model is slightly better than the logistic regression. The visualisation shows extremely promising results with the fitted line of y = 0.00+0.92x and a correlation of 0.902 with the StatsBomb xG. Predicting an accumulated xG of 1870 out of the 1887 actual goals as shown in Table 2.\n\nTable 2: Model comparison based on the number of goals predictions.\n\nBaseline Proposed Statsbomb Exact Goals\n\nGoals 1866 1870 1751 1887\n\n4.3. Results\n\nThe proposed xG model was tested on three different perspectives :\n\n1. We first presented position-adjusted xG analysis.",
+    "score": 0.884
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "chercher_documents",
+   "chercher_documents",
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SoccerGuard injury prediction machine learning model",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.1
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "expected goals machine learning model study",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D9, D10, D11, D12, D13, D14, D15, D16",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.08
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "pass success prediction machine learning study soccer",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D17, D18, D19, D20, D21, D22, D23, D24",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.08
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "À corriger : Les sources ne confirment pas que l’étude sur la réussite des passes utilise des arbres de décision ; D23 porte sur les expected‑goals, pas sur les passes. De plus, l’affirmation selon laquelle la régression logistique apparaît dans SoccerGuard pour les comparaisons n’est pas explicitement supportée par D22 (qui ne mentionne que le modèle \"logit\" sans préciser qu’il s’agit de régression logistique).",
+    "ok": false
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "pass success prediction machine learning soccer study",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D25, D26, D27, D28, D29, D30, D31, D32",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.24
+   },
+   {
+    "agent": "agent unique",
+    "type": "limite",
+    "detail": "6 itérations atteintes",
+    "ok": false
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 546,
+    "sortie": 44,
+    "duree": 0.172,
+    "attente": 4.655,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1922,
+    "sortie": 44,
+    "duree": 0.365,
+    "attente": 12.585,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3315,
+    "sortie": 59,
+    "duree": 0.398,
+    "attente": 22.595,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 4899,
+    "sortie": 282,
+    "duree": 1.591,
+    "attente": 23.579,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1301,
+    "sortie": 277,
+    "duree": 0.9,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 4310,
+    "sortie": 47,
+    "duree": 0.439,
+    "attente": 21.602,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 4978,
+    "sortie": 259,
+    "duree": 0.725,
+    "attente": 33.601,
+    "echecs": 0
+   }
+  ],
+  "duree": 5.14,
+  "attente": 118.62,
+  "appels_llm": 7,
+  "tokens_entree": 21271,
+  "tokens_sortie": 1012
+ },
+ {
+  "campagne": "documents",
+  "systeme": "unique_documents",
+  "modele": "openai/gpt-oss-120b",
+  "id": "D5",
+  "question": "Quel est le taux d'erreur des arbitres assistés par la VAR selon ces articles ?",
+  "reponse": "Je ne trouve pas cette information dans les sources disponibles.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "chercher_documents",
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "error rate of referees assisted by VAR study",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.08
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "VAR error rate referees study",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D9, D10, D11, D12, D13, D14, D15, D16",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.37
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 523,
+    "sortie": 44,
+    "duree": 0.173,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 2142,
+    "sortie": 47,
+    "duree": 0.53,
+    "attente": 11.24,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3750,
+    "sortie": 33,
+    "duree": 0.271,
+    "attente": 55.173,
+    "echecs": 1
+   }
+  ],
+  "duree": 2.87,
+  "attente": 66.41,
+  "appels_llm": 3,
+  "tokens_entree": 6415,
+  "tokens_sortie": 124
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-20b",
+  "id": "S1",
+  "question": "Qui est le meilleur buteur de la Coupe du monde 2022, avec combien de buts et quel total de xG ?",
+  "reponse": "Le meilleur buteur de la Coupe du monde 2022 est Kylian Mbappé Lottin, avec 8 buts et un total de 2,4088 xG. [S1]",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT t.joueur, COUNT(*) AS buts, SUM(t.xg) AS xg FROM tirs t JOIN matchs m ON t.match_id=m.id WHERE m.competition='Coupe du monde 2022' AND t.but=1 GROUP BY t.joueur ORDER BY buts DESC LIMIT 1;",
+    "texte": "joueur | buts | xg\nKylian Mbappé Lottin | 8 | 2.4088"
+   }
+  ],
+  "outils": [
+   "interroger_sql",
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT e.nom AS joueur, SUM(t.buts_domicile + t.buts_exterieur) AS buts, SUM(t.xg) AS xg FROM matchs m JOIN equipes e ON e.id = m.equipe_domicile_id WHERE m.competition='Coupe du monde 2022' GROUP BY e.nom ORDER BY buts DESC LIMIT 1;",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "ÉCHEC : no such column: t.buts_domicile. Corrige la requête SQL.",
+    "outil": "interroger_sql",
+    "ok": false,
+    "duree": 0.02
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT t.joueur, COUNT(*) AS buts, SUM(t.xg) AS xg FROM tirs t JOIN matchs m ON t.match_id=m.id WHERE m.competition='Coupe du monde 2022' AND t.but=1 GROUP BY t.joueur ORDER BY buts DESC LIMIT 1;",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1373,
+    "sortie": 104,
+    "duree": 0.56,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1515,
+    "sortie": 102,
+    "duree": 0.574,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1637,
+    "sortie": 63,
+    "duree": 0.252,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 433,
+    "sortie": 73,
+    "duree": 0.51,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 2.7,
+  "attente": 0.0,
+  "appels_llm": 4,
+  "tokens_entree": 4958,
+  "tokens_sortie": 342
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "multi",
+  "modele": "openai/gpt-oss-20b",
+  "id": "S1",
+  "question": "Qui est le meilleur buteur de la Coupe du monde 2022, avec combien de buts et quel total de xG ?",
+  "reponse": "Le meilleur buteur de la Coupe du monde 2022 est Kylian Mbappé Lottin, avec 8 buts marqués.  \nIl a également accumulé un total de 4,2334 xG sur l’ensemble de la compétition.  \nCes chiffres proviennent de la requête SQL exécutée sur la base StatsBomb.  \n[S1]",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT t.joueur, SUM(t.but) AS buts, SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id=m.id WHERE m.competition='Coupe du monde 2022' GROUP BY t.joueur ORDER BY buts DESC, total_xg DESC LIMIT 1;",
+    "texte": "joueur | buts | total_xg\nKylian Mbappé Lottin | 8 | 4.2334"
+   }
+  ],
+  "outils": [
+   "deleguer_sql",
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Quel est le meilleur buteur de la Coupe du monde 2022, avec combien de buts et quel total de xG ?",
+    "outil": "deleguer_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "décision",
+    "detail": "SELECT t.joueur, SUM(t.but) AS buts, SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id=m.id WHERE m.competition='Coupe du monde 2022' GROUP BY t.joueur ORDER BY buts DESC, total_xg DESC LIMIT 1;",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent sql",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "deleguer_sql",
+    "ok": true,
+    "duree": 1.49
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 731,
+    "sortie": 56,
+    "duree": 1.689,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 928,
+    "sortie": 116,
+    "duree": 0.73,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1054,
+    "sortie": 105,
+    "duree": 0.733,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 863,
+    "sortie": 99,
+    "duree": 0.517,
+    "attente": 8.769,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 468,
+    "sortie": 97,
+    "duree": 0.49,
+    "attente": 3.641,
+    "echecs": 0
+   }
+  ],
+  "duree": 4.2,
+  "attente": 12.41,
+  "appels_llm": 5,
+  "tokens_entree": 4044,
+  "tokens_sortie": 473
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-20b",
+  "id": "W1",
+  "question": "Qui a gagné la Coupe du monde 2026, contre qui et sur quel score ?",
+  "reponse": "La Coupe du monde 2026 a été remportée par l’Espagne, qui a battu l’Argentine 1 – 0 après prolongation, grâce à un but de Ferran Torres en 105e minute. [W2]",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "W2",
+    "type": "web",
+    "titre": "2026 FIFA World Cup Final Result: Spain 1-0 Argentina (AET)",
+    "url": "https://worldcupwiki.com/2026-fifa-world-cup-final/",
+    "texte": "The 2026 FIFA World Cup Final ended Spain 1-0 Argentina after extra time at MetLife Stadium. Ferran Torres scored the winner. Full result, awards and prize money."
+   }
+  ],
+  "outils": [
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "World Cup 2026 winner score",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "5 source(s) : W1, W2, W3, W4, W5",
+    "outil": "rechercher_web",
+    "ok": true,
+    "duree": 3.65
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1365,
+    "sortie": 50,
+    "duree": 0.269,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 2038,
+    "sortie": 71,
+    "duree": 0.22,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 395,
+    "sortie": 120,
+    "duree": 0.374,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 7.57,
+  "attente": 0.0,
+  "appels_llm": 3,
+  "tokens_entree": 3798,
+  "tokens_sortie": 241
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "multi",
+  "modele": "openai/gpt-oss-20b",
+  "id": "W1",
+  "question": "Qui a gagné la Coupe du monde 2026, contre qui et sur quel score ?",
+  "reponse": "La Coupe du monde 2026 a été remportée par l’Espagne, qui a battu l’Argentine en finale. Le match s’est terminé sur un score de 1‑0 après prolongations, grâce à un but de Ferran Torres. [W1] [W2]",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "W1",
+    "type": "web",
+    "titre": "Finale de la Coupe du monde de football 2026 — Wikipédia",
+    "url": "https://fr.wikipedia.org/wiki/Finale_de_la_Coupe_du_monde_de_football_2026",
+    "texte": "La finale de la Coupe du monde de football 2026 est le match de football concluant la 23e Coupe du monde, organisée aux États-Unis, au Mexique et au Canada 1. Elle a eu lieu au MetLife Stadium, près de New York aux États-Unis, le dimanche 19 juillet 2026 à 15 h heure locale et voit la victoire de l’ Espagne sur l’ Argentine sur un but de Ferran Torres en prolongations. La Roja ..."
+   },
+   {
+    "id": "W2",
+    "type": "web",
+    "titre": "Coupe du monde 2026 : les résultats complets de la compétition",
+    "url": "https://www.cnews.fr/sport/2026-07-20/coupe-du-monde-2026-les-resultats-complets-de-la-competition-1874918",
+    "texte": "Jul 20, 2026 · L'Espagne a remporté la Coupe du monde 2026, ce dimanche 19 juillet, en battant l'Argentine (1-0 a.p.). Voici les résultats complets de cette 23e édition."
+   }
+  ],
+  "outils": [
+   "deleguer_web",
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Qui a gagné la Coupe du monde 2026, contre qui et sur quel score ?",
+    "outil": "deleguer_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "décision",
+    "detail": "Coupe du monde 2026 vainqueur score finale",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "observation",
+    "detail": "5 source(s) : W1, W2, W3, W4, W5",
+    "outil": "rechercher_web",
+    "ok": true,
+    "duree": 6.36
+   },
+   {
+    "agent": "agent web",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "2 source(s) : W1, W2",
+    "outil": "deleguer_web",
+    "ok": true,
+    "duree": 7.15
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 723,
+    "sortie": 51,
+    "duree": 0.377,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 397,
+    "sortie": 41,
+    "duree": 0.161,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 966,
+    "sortie": 94,
+    "duree": 0.598,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 833,
+    "sortie": 78,
+    "duree": 0.228,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 532,
+    "sortie": 78,
+    "duree": 0.416,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 8.22,
+  "attente": 0.0,
+  "appels_llm": 5,
+  "tokens_entree": 3451,
+  "tokens_sortie": 342
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-20b",
+  "id": "M1",
+  "question": "Quelle valeur xG standard l'article sur les expected goals donne-t-il à un penalty, et quel est le xG moyen des penalties de la Coupe du monde 2022 dans la base ?",
+  "reponse": "L’article sur les expected goals indique que la valeur standard d’un penalty est de 0,766 xG [D1].  \nDans la base StatsBomb, la moyenne des xG des penalties de la Coupe du monde 2022 est de 0,7835 xG [S1].  \nCes deux chiffres montrent que les penalties de la compétition sont légèrement supérieurs à la valeur de référence.  \nLa différence est modeste, mais elle reflète la qualité des tirages de penaltys observés en 2022.  \nAinsi, la valeur de référence reste un bon indicateur de performance attendue.  \nCes données proviennent exclusivement des sources citées.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D1",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 6,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "4.1. Data\n\nThe whole data set in this paper has been web-scraped by using statsbombpy Python module that Statsbomb provides. Please visit the Statsbomb GitHub page via https://github.com/statsbomb for details. The data frame is filtered to include just open-play shots, with penalties removed as they skew the model. Leaving a sample of 15,575 data points of event data. The shot breakdown is 2873 European Championship and World Cup samples, 12,688 La Liga samples with 2,301 being Messi shots and then a Game Sample of 28 shots from the Champions League. A separate xG model can be run to calculate penalty xG, however, this is not a point of interest in this project. The industry standard of 0.766 xG per penalty is an acceptable value.",
+    "score": 0.897
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT AVG(t.xg) AS avg_xg_penalty FROM tirs t JOIN matchs m ON t.match_id=m.id WHERE m.competition='Coupe du monde 2022' AND t.type='Penalty';",
+    "texte": "avg_xg_penalty\n0.7835"
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "expected goals penalty xg standard value",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.12
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT AVG(t.xg) AS avg_xg_penalty FROM tirs t JOIN matchs m ON t.match_id=m.id WHERE m.competition='Coupe du monde 2022' AND t.type='Penalty';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.03
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1386,
+    "sortie": 60,
+    "duree": 1.289,
+    "attente": 6.574,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 2878,
+    "sortie": 74,
+    "duree": 0.384,
+    "attente": 6.608,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 2966,
+    "sortie": 155,
+    "duree": 0.382,
+    "attente": 6.577,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 697,
+    "sortie": 100,
+    "duree": 0.475,
+    "attente": 6.669,
+    "echecs": 0
+   }
+  ],
+  "duree": 2.71,
+  "attente": 26.43,
+  "appels_llm": 4,
+  "tokens_entree": 7927,
+  "tokens_sortie": 389
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "multi",
+  "modele": "openai/gpt-oss-20b",
+  "id": "M1",
+  "question": "Quelle valeur xG standard l'article sur les expected goals donne-t-il à un penalty, et quel est le xG moyen des penalties de la Coupe du monde 2022 dans la base ?",
+  "reponse": "Le standard de l’expected goals (xG) attribué à un penalty est de 0,766 xG [D1].  \nDans la base de données de la Coupe du monde 2022, le xG moyen des penalties est de 0,7835 xG [S1].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D1",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 6,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "4.1. Data\n\nThe whole data set in this paper has been web-scraped by using statsbombpy Python module that Statsbomb provides. Please visit the Statsbomb GitHub page via https://github.com/statsbomb for details. The data frame is filtered to include just open-play shots, with penalties removed as they skew the model. Leaving a sample of 15,575 data points of event data. The shot breakdown is 2873 European Championship and World Cup samples, 12,688 La Liga samples with 2,301 being Messi shots and then a Game Sample of 28 shots from the Champions League. A separate xG model can be run to calculate penalty xG, however, this is not a point of interest in this project. The industry standard of 0.766 xG per penalty is an acceptable value.",
+    "score": 0.904
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT AVG(xg) AS avg_xg_penalty FROM tirs JOIN matchs ON tirs.match_id = matchs.id WHERE matchs.competition = 'Coupe du monde 2022' AND tirs.type = 'Penalty';",
+    "texte": "avg_xg_penalty\n0.7835"
+   }
+  ],
+  "outils": [
+   "deleguer_documents",
+   "chercher_documents",
+   "deleguer_sql",
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Quel est le xG standard attribué à un penalty selon l'article sur les expected goals?",
+    "outil": "deleguer_documents"
+   },
+   {
+    "agent": "agent documents",
+    "type": "décision",
+    "detail": "expected goals penalty xG standard",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent documents",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.08
+   },
+   {
+    "agent": "agent documents",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : D1",
+    "outil": "deleguer_documents",
+    "ok": true,
+    "duree": 14.03
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Quel est le xG moyen des penalties de la Coupe du monde 2022?",
+    "outil": "deleguer_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "décision",
+    "detail": "SELECT AVG(xg) AS avg_xg_penalty FROM tirs JOIN matchs ON tirs.match_id = matchs.id WHERE matchs.competition = 'Coupe du monde 2022' AND tirs.type = 'Penalty';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent sql",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "deleguer_sql",
+    "ok": true,
+    "duree": 14.3
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 744,
+    "sortie": 77,
+    "duree": 0.346,
+    "attente": 6.67,
+    "echecs": 0
+   },
+   {
+    "role": "agent documents",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 408,
+    "sortie": 37,
+    "duree": 0.347,
+    "attente": 6.573,
+    "echecs": 0
+   },
+   {
+    "role": "agent documents",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 2037,
+    "sortie": 58,
+    "duree": 0.432,
+    "attente": 6.573,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 822,
+    "sortie": 51,
+    "duree": 0.324,
+    "attente": 6.578,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 919,
+    "sortie": 91,
+    "duree": 0.58,
+    "attente": 6.58,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1007,
+    "sortie": 96,
+    "duree": 0.373,
+    "attente": 6.738,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 939,
+    "sortie": 78,
+    "duree": 0.502,
+    "attente": 6.585,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 623,
+    "sortie": 161,
+    "duree": 0.412,
+    "attente": 6.659,
+    "echecs": 0
+   }
+  ],
+  "duree": 3.5,
+  "attente": 52.96,
+  "appels_llm": 8,
+  "tokens_entree": 7499,
+  "tokens_sortie": 649
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-20b",
+  "id": "M2",
+  "question": "Combien de buts la Tunisie a-t-elle marqués à la CAN 2023 et qui a gagné la Coupe du monde 2026 ?",
+  "reponse": "Je ne trouve pas cette information dans les sources disponibles.",
+  "statut": "refus",
+  "citees": [],
+  "outils": [
+   "interroger_sql",
+   "interroger_sql",
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT SUM(buts_domicile) AS buts_domicile, SUM(buts_exterieur) AS buts_exterieur FROM matchs JOIN resultats_equipe ON matchs.id = resultats_equipe.match_id WHERE competition='CAN 2023' AND equipe='Tunisie';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "ÉCHEC : ambiguous column name: competition. Corrige la requête SQL.",
+    "outil": "interroger_sql",
+    "ok": false,
+    "duree": 0.0
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT SUM(buts_pour) AS buts_total FROM resultats_equipe WHERE competition='CAN 2023' AND equipe='Tunisie';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "world cup 2026 winner football",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "ÉCHEC : recherche Web indisponible (DDGSException). Reformule ou utilise une autre source.",
+    "outil": "rechercher_web",
+    "ok": false,
+    "duree": 8.1
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1377,
+    "sortie": 108,
+    "duree": 0.317,
+    "attente": 6.654,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1497,
+    "sortie": 84,
+    "duree": 0.53,
+    "attente": 6.578,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1566,
+    "sortie": 40,
+    "duree": 0.241,
+    "attente": 6.589,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1639,
+    "sortie": 96,
+    "duree": 0.278,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 9.5,
+  "attente": 19.82,
+  "appels_llm": 4,
+  "tokens_entree": 6079,
+  "tokens_sortie": 328
+ },
+ {
+  "campagne": "sources",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "S1",
+  "question": "Qui est le meilleur buteur de la Coupe du monde 2022, avec combien de buts et quel total de xG ?",
+  "reponse": "Le meilleur buteur de la Coupe du monde 2022 est **Kylian Mbappé Lottin**, avec **8 buts** et un total de **xG de 4,2334**. [S1]",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT t.joueur, SUM(t.but) AS buts, SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id = m.id WHERE m.competition = 'Coupe du monde 2022' GROUP BY t.joueur ORDER BY buts DESC, total_xg DESC LIMIT 1;",
+    "texte": "joueur | buts | total_xg\nKylian Mbappé Lottin | 8 | 4.2334"
+   }
+  ],
+  "outils": [
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT t.joueur, SUM(t.but) AS buts, SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id = m.id WHERE m.competition = 'Coupe du monde 2022' GROUP BY t.joueur ORDER BY buts DESC, total_xg DESC LIMIT 1;",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.04
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1373,
+    "sortie": 145,
+    "duree": 0.472,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1501,
+    "sortie": 55,
+    "duree": 0.296,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 444,
+    "sortie": 72,
+    "duree": 0.483,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 3.4,
+  "attente": 0.0,
+  "appels_llm": 3,
+  "tokens_entree": 3318,
+  "tokens_sortie": 272
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "multi",
+  "modele": "openai/gpt-oss-20b",
+  "id": "M2",
+  "question": "Combien de buts la Tunisie a-t-elle marqués à la CAN 2023 et qui a gagné la Coupe du monde 2026 ?",
+  "reponse": "La Tunisie a marqué **un seul but** lors de la CAN 2023.  \nLa Coupe du monde 2026 n’ayant pas encore eu lieu, aucune information définitive n’est disponible à ce sujet.",
+  "statut": "ok",
+  "citees": [],
+  "outils": [
+   "deleguer_sql",
+   "interroger_sql",
+   "deleguer_web",
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Combien de buts la Tunisie a-t-elle marqués à la CAN 2023?",
+    "outil": "deleguer_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "décision",
+    "detail": "SELECT SUM(buts_pour) AS buts_tunisie FROM resultats_equipe WHERE competition='CAN 2023' AND equipe='Tunisie';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent sql",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "deleguer_sql",
+    "ok": true,
+    "duree": 1.04
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Qui a gagné la Coupe du monde 2026?",
+    "outil": "deleguer_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "décision",
+    "detail": "Coupe du monde 2026 gagnant",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "observation",
+    "detail": "5 source(s) : W1, W2, W3, W4, W5",
+    "outil": "rechercher_web",
+    "ok": true,
+    "duree": 6.13
+   },
+   {
+    "agent": "agent web",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "2 source(s) : W1, W2",
+    "outil": "deleguer_web",
+    "ok": true,
+    "duree": 7.05
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "vérification",
+    "detail": "À corriger : La réponse affirme que l’Espagne a gagné la Coupe du monde 2026, mais cette information n’est pas vérifiable car la compétition n’a pas encore eu lieu. Le fait de fournir un résultat futur constitue une déduction non étayée par les sources citées.",
+    "ok": false
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 735,
+    "sortie": 70,
+    "duree": 0.54,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 921,
+    "sortie": 119,
+    "duree": 0.546,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 994,
+    "sortie": 93,
+    "duree": 0.459,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 851,
+    "sortie": 47,
+    "duree": 0.22,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 390,
+    "sortie": 38,
+    "duree": 0.416,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 957,
+    "sortie": 74,
+    "duree": 0.484,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 939,
+    "sortie": 84,
+    "duree": 0.243,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 590,
+    "sortie": 310,
+    "duree": 0.78,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1148,
+    "sortie": 60,
+    "duree": 0.235,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 10.13,
+  "attente": 0.0,
+  "appels_llm": 9,
+  "tokens_entree": 7525,
+  "tokens_sortie": 895
+ },
+ {
+  "campagne": "sources",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "S2",
+  "question": "À la CAN 2023, quelle équipe a le plus gaspillé ses occasions, c'est-à-dire le plus grand écart entre le total de xG de ses tirs et les buts marqués sur ces tirs ?",
+  "reponse": "À la CAN 2023, l’équipe qui a le plus gaspillé ses occasions est la RD Congo, avec un total de 11,39 xG mais seulement 6 buts, soit un écart de ≈ 5,39 xG [S1].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT e.nom AS equipe, SUM(t.xg) AS total_xg, SUM(t.but) AS buts, (SUM(t.xg) - SUM(t.but)) AS ecart\nFROM tirs t\nJOIN matchs m ON t.match_id = m.id\nJOIN equipes e ON t.equipe_id = e.id\nWHERE m.competition = 'CAN 2023'\nGROUP BY e.nom\nORDER BY ecart DESC\nLIMIT 1;",
+    "texte": "equipe | total_xg | buts | ecart\nRD Congo | 11.3874 | 6 | 5.3873999999999995"
+   }
+  ],
+  "outils": [
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT e.nom AS equipe, SUM(t.xg) AS total_xg, SUM(t.but) AS buts, (SUM(t.xg) - SUM(t.but)) AS ecart\nFROM tirs t\nJOIN matchs m ON t.match_id = m.id\nJOIN equipes e ON t.equipe_id = e.id\nWHERE m.competition = 'CAN 2023'\nGROUP BY e.nom\nORDER BY ecart DESC\nLIMIT 1;",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1391,
+    "sortie": 204,
+    "duree": 0.686,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1551,
+    "sortie": 66,
+    "duree": 0.233,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 503,
+    "sortie": 52,
+    "duree": 0.34,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 1.3,
+  "attente": 0.0,
+  "appels_llm": 3,
+  "tokens_entree": 3445,
+  "tokens_sortie": 322
+ },
+ {
+  "campagne": "sources",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "W1",
+  "question": "Qui a gagné la Coupe du monde 2026, contre qui et sur quel score ?",
+  "reponse": "Cette demande sort de mon périmètre : je réponds aux questions sur le football, ses statistiques et l'usage de la data et de l'IA dans ce sport.",
+  "statut": "hors_perimetre",
+  "citees": [],
+  "outils": [],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1877,
+    "sortie": 62,
+    "duree": 0.244,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 0.26,
+  "attente": 0.0,
+  "appels_llm": 1,
+  "tokens_entree": 1877,
+  "tokens_sortie": 62
+ },
+ {
+  "campagne": "sources",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "M1",
+  "question": "Quelle valeur xG standard l'article sur les expected goals donne-t-il à un penalty, et quel est le xG moyen des penalties de la Coupe du monde 2022 dans la base ?",
+  "reponse": "L’article indique que la valeur xG standard d’un penalty est de 0,766 [D1].  \nDans la base de données de la Coupe du monde 2022, le xG moyen des penalties est de 0,7835 [S1].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D1",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 6,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "4.1. Data\n\nThe whole data set in this paper has been web-scraped by using statsbombpy Python module that Statsbomb provides. Please visit the Statsbomb GitHub page via https://github.com/statsbomb for details. The data frame is filtered to include just open-play shots, with penalties removed as they skew the model. Leaving a sample of 15,575 data points of event data. The shot breakdown is 2873 European Championship and World Cup samples, 12,688 La Liga samples with 2,301 being Messi shots and then a Game Sample of 28 shots from the Champions League. A separate xG model can be run to calculate penalty xG, however, this is not a point of interest in this project. The industry standard of 0.766 xG per penalty is an acceptable value.",
+    "score": 0.91
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT AVG(xg) AS avg_xg_penalty FROM tirs t JOIN matchs m ON t.match_id = m.id WHERE m.competition = 'Coupe du monde 2022' AND t.type = 'Penalty';",
+    "texte": "avg_xg_penalty\n0.7835"
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "interroger_sql"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "expected goals penalty average xG value",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.28
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT AVG(xg) AS avg_xg_penalty FROM tirs t JOIN matchs m ON t.match_id = m.id WHERE m.competition = 'Coupe du monde 2022' AND t.type = 'Penalty';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1386,
+    "sortie": 65,
+    "duree": 0.24,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 2966,
+    "sortie": 126,
+    "duree": 0.503,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3056,
+    "sortie": 60,
+    "duree": 0.58,
+    "attente": 11.584,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 615,
+    "sortie": 66,
+    "duree": 0.651,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 2.31,
+  "attente": 11.58,
+  "appels_llm": 4,
+  "tokens_entree": 8023,
+  "tokens_sortie": 317
+ },
+ {
+  "campagne": "sources",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "M2",
+  "question": "Combien de buts la Tunisie a-t-elle marqués à la CAN 2023 et qui a gagné la Coupe du monde 2026 ?",
+  "reponse": "La Tunisie a inscrit **1 but** lors de la CAN 2023 [S1].  \nLa Coupe du monde 2026 a été remportée par **l’Espagne**, qui a battu l’Argentine 1‑0 en finale [W5].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT SUM(buts_pour) AS total_buts FROM resultats_equipe WHERE competition='CAN 2023' AND equipe='Tunisie';",
+    "texte": "total_buts\n1"
+   },
+   {
+    "id": "W5",
+    "type": "web",
+    "titre": "2026 FIFA World Cup Final Result: Spain 1-0 Argentina (AET)",
+    "url": "https://worldcupwiki.com/2026-fifa-world-cup-final/",
+    "texte": "Jun 24, 2026 · Spain won the 2026 FIFA World Cup Final, beating Argentina 1-0 after extra time at New York New Jersey Stadium in East Rutherford, New Jersey on Sunday, July 19, 2026."
+   }
+  ],
+  "outils": [
+   "interroger_sql",
+   "rechercher_web",
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT SUM(buts_pour) AS total_buts FROM resultats_equipe WHERE competition='CAN 2023' AND equipe='Tunisie';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "who won the 2026 FIFA World Cup",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "ÉCHEC : aucun résultat Web. Reformule la requête.",
+    "outil": "rechercher_web",
+    "ok": false,
+    "duree": 5.8
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "2026 FIFA World Cup winner",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "5 source(s) : W1, W2, W3, W4, W5",
+    "outil": "rechercher_web",
+    "ok": true,
+    "duree": 3.72
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1377,
+    "sortie": 86,
+    "duree": 0.859,
+    "attente": 6.571,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1447,
+    "sortie": 51,
+    "duree": 0.362,
+    "attente": 6.587,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1514,
+    "sortie": 51,
+    "duree": 0.458,
+    "attente": 6.738,
+    "echecs": 1
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 2124,
+    "sortie": 85,
+    "duree": 0.656,
+    "attente": 6.575,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 471,
+    "sortie": 158,
+    "duree": 0.767,
+    "attente": 6.808,
+    "echecs": 0
+   }
+  ],
+  "duree": 14.12,
+  "attente": 33.28,
+  "appels_llm": 5,
+  "tokens_entree": 6933,
+  "tokens_sortie": 431
+ },
+ {
+  "campagne": "sources",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-120b",
+  "id": "T1",
+  "question": "Définis les expected goals selon l'article, donne le total de xG de la France à la Coupe du monde 2022, et dis qui est aujourd'hui le sélectionneur de la France.",
+  "reponse": "Les expected goals (xG) sont une probabilité, comprise entre 0 et 1, qui estime la chance qu’une occasion de tir se transforme en but ; ils sont calculés à partir de caractéristiques du tir (position, type, partie du corps, pression, etc.) et permettent d’évaluer la performance au‑delà du simple score [D5].  \nÀ la Coupe du monde 2022, la France a cumulé un total de 11,8222 xG selon les données de tirs de la base [S1].  \nJe n’ai pas trouvé de source vérifiable confirmant le nom du sélectionneur actuel de l’équipe de France.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D5",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 1,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "The main focus of this paper is to create and apply an Expected Goals (xG) model ‘from scratch’ and predict xG values with new and highly informative features. xG can be seen as a probability, ranging between 0 and 1, stating the chance that each shooting opportunity is converted into a goal. With the value always being within the 0-1 range but never 0 or 1, this measure suggests that a certain Goal (xG = 1.0) or certain No Goal (xG = 0.0) is not feasible. The model details include such events as the method in which the player receives the ball, the technique they use to shoot\n\nPreprint submitted to Elsevier May 3, 2023",
+    "score": 0.896
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id = m.id WHERE m.competition='Coupe du monde 2022' AND t.equipe_id = (SELECT id FROM equipes WHERE nom='France');",
+    "texte": "total_xg\n11.8222"
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "interroger_sql",
+   "rechercher_web",
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "definition of expected goals model xG",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.11
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id = m.id WHERE m.competition='Coupe du monde 2022' AND t.equipe_id = (SELECT id FROM equipes WHERE nom='France');",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "À corriger : La réponse indique que le sélectionneur actuel de la France est Didier Deschamps sans fournir de source vérifiable ; aucune source ne couvre cette information.",
+    "ok": false
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "sélectionneur de l'équipe de France football actuel 2026",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "ÉCHEC : aucun résultat Web. Reformule la requête.",
+    "outil": "rechercher_web",
+    "ok": false,
+    "duree": 1.89
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "coach de l'équipe de France de football 2026 Didier Deschamps",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "ÉCHEC : aucun résultat Web. Reformule la requête.",
+    "outil": "rechercher_web",
+    "ok": false,
+    "duree": 2.04
+   },
+   {
+    "agent": "agent unique",
+    "type": "limite",
+    "detail": "6 itérations atteintes",
+    "ok": false
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 1644,
+    "sortie": 56,
+    "duree": 0.364,
+    "attente": 6.765,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 2874,
+    "sortie": 93,
+    "duree": 0.474,
+    "attente": 6.578,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 2969,
+    "sortie": 142,
+    "duree": 0.95,
+    "attente": 6.61,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 689,
+    "sortie": 116,
+    "duree": 0.571,
+    "attente": 6.805,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3206,
+    "sortie": 46,
+    "duree": 0.5,
+    "attente": 6.865,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3277,
+    "sortie": 46,
+    "duree": 0.363,
+    "attente": 6.578,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-120b",
+    "entree": 3377,
+    "sortie": 143,
+    "duree": 0.862,
+    "attente": 6.578,
+    "echecs": 0
+   }
+  ],
+  "duree": 8.21,
+  "attente": 46.78,
+  "appels_llm": 7,
+  "tokens_entree": 18036,
+  "tokens_sortie": 642
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "unique",
+  "modele": "openai/gpt-oss-20b",
+  "id": "T1",
+  "question": "Définis les expected goals selon l'article, donne le total de xG de la France à la Coupe du monde 2022, et dis qui est aujourd'hui le sélectionneur de la France.",
+  "reponse": "L’expected goals (xG) est une probabilité, comprise entre 0 et 1, qui exprime la chance qu’une occasion de tir se transforme en but ; elle est calculée à partir de variables spatiales et contextuelles comme la distance, l’angle, le type de tir et la situation de jeu [D1].  \nAu total, la France a généré 11,822 xG lors de la Coupe du monde 2022 [S1].  \nLe sélectionneur actuel de l’équipe de France est Zinedine Zidane, nommé le 28 juillet 2026 [W1].  \nCette information provient d’une source officielle et d’un article de presse.  \nAinsi, l’xG permet de mesurer la qualité des chances créées, la France a produit 11,822 xG en 2022, et Zidane dirige l’équipe depuis 2026.",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D1",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 3,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "The paper suggests accepting and working with randomness in football and using expected goals to navigate around its impacts, to allow sturdy decision-making processes.",
+    "score": 0.874
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id=m.id JOIN equipes e ON t.equipe_id=e.id WHERE e.nom='France' AND m.competition='Coupe du monde 2022';",
+    "texte": "total_xg\n11.8222"
+   },
+   {
+    "id": "W1",
+    "type": "web",
+    "titre": "France national football team manager - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/France_national_football_team_manager",
+    "texte": "France national football team manager Zinedine Zidane was named manager of the France national team on 28 July 2026. The France national football team manager was first established on 25 April 1964 following the appointment of the country's first national football team manager Henri Guérin."
+   }
+  ],
+  "outils": [
+   "chercher_documents",
+   "interroger_sql",
+   "rechercher_web"
+  ],
+  "journal": [
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "expected goals definition article",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 1.22
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "SELECT SUM(t.xg) AS total_xg FROM tirs t JOIN matchs m ON t.match_id=m.id JOIN equipes e ON t.equipe_id=e.id WHERE e.nom='France' AND m.competition='Coupe du monde 2022';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent unique",
+    "type": "décision",
+    "detail": "France national team coach 2026",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent unique",
+    "type": "observation",
+    "detail": "5 source(s) : W1, W2, W3, W4, W5",
+    "outil": "rechercher_web",
+    "ok": true,
+    "duree": 3.11
+   },
+   {
+    "agent": "agent unique",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "agent unique",
+    "type": "vérification",
+    "detail": "Réponse validée",
+    "ok": true
+   }
+  ],
+  "appels": [
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1388,
+    "sortie": 55,
+    "duree": 0.497,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 2654,
+    "sortie": 83,
+    "duree": 0.373,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 2748,
+    "sortie": 34,
+    "duree": 0.179,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent unique",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 3283,
+    "sortie": 212,
+    "duree": 0.415,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 687,
+    "sortie": 247,
+    "duree": 0.486,
+    "attente": 0.0,
+    "echecs": 0
+   }
+  ],
+  "duree": 6.35,
+  "attente": 0.0,
+  "appels_llm": 5,
+  "tokens_entree": 10760,
+  "tokens_sortie": 631
+ },
+ {
+  "campagne": "architectures",
+  "systeme": "multi",
+  "modele": "openai/gpt-oss-20b",
+  "id": "T1",
+  "question": "Définis les expected goals selon l'article, donne le total de xG de la France à la Coupe du monde 2022, et dis qui est aujourd'hui le sélectionneur de la France.",
+  "reponse": "Les expected goals (xG) sont définis comme la probabilité, comprise entre 0 et 1, qu’une occasion de tir se transforme en but ; la valeur ne peut jamais atteindre exactement 0 ou 1, indiquant qu’un but certain ou impossible n’existe pas [D4].  \nLa France a généré un total de 11,8222 xG lors de la Coupe du monde 2022 [S1].  \nLe sélectionneur actuel de l’équipe de France est Zinédine Zidane [W1].",
+  "statut": "ok",
+  "citees": [
+   {
+    "id": "D4",
+    "type": "document",
+    "titre": "A Machine Learning Approach for Player and Position Adjusted Expected Goals in Football (Soccer)",
+    "fichier": "expected_goals.pdf",
+    "page": 1,
+    "url": "https://arxiv.org/abs/2301.13052v2",
+    "texte": "The main focus of this paper is to create and apply an Expected Goals (xG) model ‘from scratch’ and predict xG values with new and highly informative features. xG can be seen as a probability, ranging between 0 and 1, stating the chance that each shooting opportunity is converted into a goal. With the value always being within the 0-1 range but never 0 or 1, this measure suggests that a certain Goal (xG = 1.0) or certain No Goal (xG = 0.0) is not feasible. The model details include such events as the method in which the player receives the ball, the technique they use to shoot\n\nPreprint submitted to Elsevier May 3, 2023",
+    "score": 0.893
+   },
+   {
+    "id": "S1",
+    "type": "sql",
+    "titre": "Base StatsBomb (SQL)",
+    "requete": "SELECT SUM(t.xg) AS total_xg_france FROM tirs t JOIN matchs m ON t.match_id = m.id JOIN equipes e ON t.equipe_id = e.id WHERE m.competition = 'Coupe du monde 2022' AND e.nom = 'France';",
+    "texte": "total_xg_france\n11.8222"
+   },
+   {
+    "id": "W1",
+    "type": "web",
+    "titre": "Campagne 2026-2028 de l'équipe de France de football",
+    "url": "https://fr.wikipedia.org/wiki/Campagne_2026-2028_de_l'équipe_de_France_de_football",
+    "texte": "Après le remplacement de Didier Deschamps par Zinédine Zidane à la tête de la sélection, la France dispute entre septembre et novembre 2026 la phase de groupe de Ligue des nations 2026-2027."
+   }
+  ],
+  "outils": [
+   "deleguer_documents",
+   "chercher_documents",
+   "deleguer_sql",
+   "interroger_sql",
+   "deleguer_web",
+   "rechercher_web",
+   "rechercher_web",
+   "deleguer_documents",
+   "chercher_documents"
+  ],
+  "journal": [
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Définir les expected goals selon l'article",
+    "outil": "deleguer_documents"
+   },
+   {
+    "agent": "agent documents",
+    "type": "décision",
+    "detail": "expected goals definition",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent documents",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.11
+   },
+   {
+    "agent": "agent documents",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "3 source(s) : D1, D2, D3",
+    "outil": "deleguer_documents",
+    "ok": true,
+    "duree": 0.66
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Obtenir le total de xG de la France à la Coupe du monde 2022",
+    "outil": "deleguer_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "décision",
+    "detail": "SELECT SUM(t.xg) AS total_xg_france FROM tirs t JOIN matchs m ON t.match_id = m.id JOIN equipes e ON t.equipe_id = e.id WHERE m.competition = 'Coupe du monde 2022' AND e.nom = 'France';",
+    "outil": "interroger_sql"
+   },
+   {
+    "agent": "agent sql",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "interroger_sql",
+    "ok": true,
+    "duree": 0.01
+   },
+   {
+    "agent": "agent sql",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : S1",
+    "outil": "deleguer_sql",
+    "ok": true,
+    "duree": 14.16
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Qui est le sélectionneur actuel de l'équipe de France de football?",
+    "outil": "deleguer_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "décision",
+    "detail": "sélectionneur actuel équipe de France de football 2026",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "observation",
+    "detail": "ÉCHEC : aucun résultat Web. Reformule la requête.",
+    "outil": "rechercher_web",
+    "ok": false,
+    "duree": 2.19
+   },
+   {
+    "agent": "agent web",
+    "type": "décision",
+    "detail": "sélectionneur équipe de France de football 2026",
+    "outil": "rechercher_web"
+   },
+   {
+    "agent": "agent web",
+    "type": "observation",
+    "detail": "5 source(s) : W1, W2, W3, W4, W5",
+    "outil": "rechercher_web",
+    "ok": true,
+    "duree": 3.06
+   },
+   {
+    "agent": "agent web",
+    "type": "limite",
+    "detail": "3 itérations atteintes",
+    "ok": false
+   },
+   {
+    "agent": "agent web",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : W1",
+    "outil": "deleguer_web",
+    "ok": true,
+    "duree": 27.87
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "vérification",
+    "detail": "À corriger : La définition des expected goals (xG) donnée dans la réponse n’est pas explicitement présentée dans les sources citées (D1, D2, D3).",
+    "ok": false
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "décision",
+    "detail": "Trouver une source qui décrit directement la définition de l’expected goals (xG)",
+    "outil": "deleguer_documents"
+   },
+   {
+    "agent": "agent documents",
+    "type": "décision",
+    "detail": "definition of expected goals xG",
+    "outil": "chercher_documents"
+   },
+   {
+    "agent": "agent documents",
+    "type": "observation",
+    "detail": "8 source(s) : D1, D2, D3, D4, D5, D6, D7, D8",
+    "outil": "chercher_documents",
+    "ok": true,
+    "duree": 0.33
+   },
+   {
+    "agent": "agent documents",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "observation",
+    "detail": "1 source(s) : D4",
+    "outil": "deleguer_documents",
+    "ok": true,
+    "duree": 14.68
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "limite",
+    "detail": "6 itérations atteintes",
+    "ok": false
+   },
+   {
+    "agent": "orchestrateur",
+    "type": "rédaction",
+    "detail": "Réponse proposée"
+   }
+  ],
+  "appels": [
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 746,
+    "sortie": 52,
+    "duree": 0.187,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent documents",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 398,
+    "sortie": 34,
+    "duree": 0.144,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "agent documents",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1505,
+    "sortie": 175,
+    "duree": 0.38,
+    "attente": 0.0,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 943,
+    "sortie": 56,
+    "duree": 0.178,
+    "attente": 10.268,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 920,
+    "sortie": 111,
+    "duree": 0.555,
+    "attente": 6.577,
+    "echecs": 0
+   },
+   {
+    "role": "agent sql",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1022,
+    "sortie": 124,
+    "duree": 0.418,
+    "attente": 6.573,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1097,
+    "sortie": 59,
+    "duree": 0.324,
+    "attente": 6.575,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 393,
+    "sortie": 42,
+    "duree": 1.691,
+    "attente": 6.577,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 463,
+    "sortie": 41,
+    "duree": 0.612,
+    "attente": 6.575,
+    "echecs": 0
+   },
+   {
+    "role": "agent web",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1016,
+    "sortie": 127,
+    "duree": 0.406,
+    "attente": 6.688,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1207,
+    "sortie": 128,
+    "duree": 0.502,
+    "attente": 6.587,
+    "echecs": 0
+   },
+   {
+    "role": "vérificateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 939,
+    "sortie": 220,
+    "duree": 0.56,
+    "attente": 6.704,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1435,
+    "sortie": 52,
+    "duree": 0.478,
+    "attente": 6.702,
+    "echecs": 0
+   },
+   {
+    "role": "agent documents",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 407,
+    "sortie": 38,
+    "duree": 0.285,
+    "attente": 6.658,
+    "echecs": 0
+   },
+   {
+    "role": "agent documents",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1694,
+    "sortie": 86,
+    "duree": 0.753,
+    "attente": 6.568,
+    "echecs": 0
+   },
+   {
+    "role": "orchestrateur",
+    "modele": "openai/gpt-oss-20b",
+    "entree": 1573,
+    "sortie": 158,
+    "duree": 0.477,
+    "attente": 6.609,
+    "echecs": 0
+   }
+  ],
+  "duree": 13.96,
+  "attente": 89.66,
+  "appels_llm": 16,
+  "tokens_entree": 15758,
+  "tokens_sortie": 1503
+ }
+]

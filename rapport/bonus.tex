@@ -1,0 +1,82 @@
+% =====================================================================
+\chapter{Travaux supplémentaires}
+\label{ch:bonus}
+
+\section{Serveur MCP}
+
+Le fichier \code{mcp\_server.py} expose les trois outils de recherche, ainsi que le schéma de la base comme
+\emph{ressource}, à tout client MCP. Il réutilise les mêmes fonctions que l'agent : la lecture seule
+s'applique donc aussi aux clients externes. Le client de démonstration \code{mcp\_demo.py} lance le serveur,
+liste ses outils et les appelle. Extrait de sa sortie :
+
+\begin{lstlisting}
+Outils exposés : ['chercher_documents', 'interroger_sql', 'rechercher_web']
+Ressources     : ['schema://football']
+
+Lecture : SELECT e.nom, ROUND(SUM(t.xg), 2) AS xg FROM tirs t JOIN equipes e ...
+nom | xg
+Argentine | 13.94
+Maroc | 13.41
+France | 11.82
+
+Écriture refusée : DELETE FROM tirs
+ÉCHEC : opération interdite : lecture seule sur equipes, matchs et tirs.
+\end{lstlisting}
+
+\section{Agent graphique}
+
+\paragraph{Besoin} Des tirs ont une position et une valeur : un tableau de 32~lignes ne montre pas où un
+joueur a tiré. Les agents de recherche savent trouver des chiffres, pas choisir une représentation.
+
+\paragraph{Fonctionnement} Cet agent reçoit une demande en français, écrit la requête SQL, choisit la forme
+(barres, courbe, nuage de points ou carte des tirs) et appelle l'outil \code{tracer}. Il a sa propre boucle :
+si la requête ou les colonnes ne conviennent pas, il les corrige.
+
+\paragraph{Pourquoi un agent et non un outil} Le choix de la forme, la requête et la correction des erreurs
+demandent plusieurs décisions. Les confier à l'agent principal aurait alourdi ses consignes pour toutes les
+questions, alors que peu d'entre elles demandent un graphique. Le LLM ne produit jamais de code Python : il
+fournit seulement des paramètres, ce qui évite d'exécuter du code non contrôlé.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\linewidth]{captures/carte_messi.png}
+\caption{Carte produite pour la demande « Trace la carte des tirs de Messi à la Coupe du monde 2022 ».
+Données : StatsBomb.}
+\label{fig:carte}
+\end{figure}
+
+\section{Architecture multi-agent}
+\label{sec:multi}
+
+Un orchestrateur découpe la question et délègue chaque tâche à un agent spécialisé
+(figure~\ref{fig:multi}). Chaque spécialiste a un seul outil, ses propres consignes et trois itérations au
+plus. Il rend une synthèse et ses sources, que l'orchestrateur combine. Garde-fous, mémoire et vérification
+restent au niveau de l'orchestrateur, une seule fois par question.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.7cm and 0.45cm]
+  \node[blocfonce, minimum width=4.6cm] (o) {Orchestrateur\\{\scriptsize découpe, délègue, combine, vérifie}};
+  \node[blocgris, left=1.1cm of o] (q) {Question};
+  \node[blocgris, right=1.1cm of o] (r) {Réponse\\{\scriptsize sourcée}};
+  \node[bloc, below left=1.3cm and -1.35cm of o] (s) {Agent SQL};
+  \node[bloc, left=of s] (d) {Agent\\Documents};
+  \node[bloc, right=of s] (w) {Agent Web};
+  \node[blocbleu, right=of w] (g) {Agent\\graphique};
+  \node[base, below=of d] (bd) {Articles};
+  \node[base, below=of s] (bs) {SQLite};
+  \node[blocgris, below=of w] (bw) {DuckDuckGo};
+  \draw[fleche] (q) -- (o);
+  \draw[fleche] (o) -- (r);
+  \foreach \n in {d,s,w,g} \draw[fleche, {Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}] (o.south) -- (\n.north);
+  \draw[fleche] (d) -- (bd);
+  \draw[fleche] (s) -- (bs);
+  \draw[fleche] (w) -- (bw);
+  \draw[fleche] (g.south) |- ([yshift=-0.35cm]bs.south) -- (bs.south);
+\end{tikzpicture}
+\caption{Architecture multi-agent. Les flèches doubles portent la tâche, puis la synthèse et ses sources.}
+\label{fig:multi}
+\end{figure}
+
+\capture[0.92\linewidth]{multi_agent.png}{Trace du multi-agent sur une question SQL et Web.}
+
+\input{bonus_resultats}

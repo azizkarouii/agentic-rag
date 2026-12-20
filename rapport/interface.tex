@@ -1,0 +1,50 @@
+% =====================================================================
+\chapter{Interface}
+\label{ch:interface}
+
+L'application Streamlit comporte trois onglets : \emph{Assistant}, \emph{Base SQL} et
+\emph{Comparaison}. La barre latérale permet de changer d'architecture et de modèle, ou de commencer une
+nouvelle conversation.
+
+\capture{accueil.png}{Accueil : choix de l'architecture, du modèle et questions d'exemple.}
+
+\section{Suivi en direct}
+
+Pendant la recherche, chaque étape s'affiche dès qu'elle a lieu. Dans la figure~\ref{fig:en_cours.png},
+l'agent a décidé d'appeler les trois outils en une seule fois, avec une requête en anglais pour les
+articles, une requête SQL et une requête Web.
+
+\capture{en_cours.png}{Décisions et observations affichées en direct.}
+
+\section{Réponse et sources}
+
+La réponse cite chaque fait. Les sources sont affichées dessous : article et page, requête SQL exécutée,
+lien de la page Web (figure~\ref{fig:trois_sources.png}).
+
+\capture{trois_sources.png}{Réponse qui combine les documents, la base SQL et le Web.}
+
+Dans cet exemple, la vérification a jugé la première source Web insuffisante et a renvoyé l'agent chercher
+une confirmation (figure~\ref{fig:trace.png}).
+
+\capture{trace.png}{Trace de la même question : la vérification déclenche une seconde recherche Web.}
+
+\section{Demande hors périmètre}
+
+Une demande sans rapport avec le football reçoit une réponse fixe, en jaune, sans qu'aucun outil soit appelé
+(figure~\ref{fig:hors_perimetre.png}). La trace indique un seul appel au LLM.
+
+\capture{hors_perimetre.png}{Une demande étrangère au football est refusée sans appeler d'outil.}
+
+\section{Base SQL}
+
+Cet onglet permet d'explorer la base avec ses propres requêtes, sous les mêmes protections que l'agent.
+
+\capture{base_sql.png}{Exploration de la base.}
+\capture[0.9\linewidth]{sql_refus.png}{Une requête d'écriture est refusée par le moteur.}
+
+\section{Comparaison}
+
+Le dernier onglet affiche les résultats des trois campagnes de mesure (chapitre~\ref{ch:comparaison}), avec
+le tableau complet de chacune. Il lit le fichier \code{synthese.json} produit par l'évaluation.
+
+\capture[0.85\linewidth]{comparaison.png}{Résumé des campagnes de mesure dans l'application.}

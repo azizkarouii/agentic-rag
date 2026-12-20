@@ -1,0 +1,117 @@
+\section{Apport de SQL et du Web}
+
+La deuxième campagne pose six questions qui demandent la base, le Web ou plusieurs sources à la fois. Le RAG
+classique n'a que ses articles ; l'agent unique dispose de ses trois outils.
+
+\begin{table}[htbp]
+\centering\small
+\caption{RAG classique et agent unique complet, 6~questions.}
+\label{tab:sources}
+\tableausources
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\qualitesources
+
+\medskip
+\coutsources
+\caption{Qualité (en haut) et coût (en bas) avec les trois sources.}
+\label{fig:sources}
+\end{figure}
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Détail par question, trois sources.}
+\label{tab:detailsources}
+\setlength{\tabcolsep}{4pt}
+\detailsources
+\end{table}
+
+\paragraph{Un écart de couverture} Le RAG classique refuse quatre questions sur six et ne traite que la part
+« documents » de M1 et T1. Ces refus sont honnêtes : il n'invente ni le meilleur buteur ni le vainqueur de
+2026. Mais les chiffres de la base et l'actualité lui sont inaccessibles. L'agent passe de 14~\% à 78~\% des
+faits attendus. Cet écart mesure surtout l'ajout de sources, plus que le raisonnement : il fallait des outils
+pour répondre.
+
+\paragraph{Les questions difficiles} S2 demande un calcul sur tous les tirs d'un tournoi : aucun article
+ne contient ce chiffre, et une requête SQL le donne en 1,3~s. M2 et T1 obligent à combiner deux ou trois
+sources dans une même réponse, chacune citée. Ce sont les cas où l'approche agentique est la seule qui
+fonctionne.
+
+\paragraph{Aucune hallucination} Ni l'un ni l'autre système n'invente de fait dans cette campagne. Pour
+l'agent, ce résultat tient en partie à la vérification : sur T1, elle a supprimé un nom de sélectionneur
+tiré de la mémoire du modèle.
+
+% ---------------------------------------------------------------------
+\section{Analyse critique}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Ce que l'agent gagne et ce qu'il coûte, par rapport au RAG classique.}
+\label{tab:bilan}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & \textbf{Documents seuls} & \textbf{Trois sources} \\
+\midrule
+Faits attendus trouvés & +30~points & +64~points \\
+Exactitude (juge) & +20~points & +58~points \\
+Tokens par question & $\times$\num{4.9} & $\times$\num{3.5} \\
+Temps moyen & $\times$\num{2.7} & $\times$\num{3.8} \\
+Appels au LLM & $\times$\num{2.1} & $\times$\num{1.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Qualité} Le gain est réel dans les deux campagnes, mais il n'a pas la même nature. À sources
+identiques, l'agent corrige les questions mal posées ou qui exigent plusieurs recherches ; sur les questions
+simples, il n'apporte rien. Avec SQL et le Web, il répond à des questions que le RAG classique ne peut pas
+traiter du tout.
+
+\paragraph{Coût} Les tokens augmentent plus vite que les appels : à chaque tour, l'agent renvoie au modèle
+toute la conversation, passages déjà lus compris. Avec le quota gratuit de 100~requêtes par jour et par
+modèle, cela fait environ 50~questions par jour en RAG classique, 25 avec l'agent unique et une douzaine avec
+le multi-agent.
+
+\paragraph{Latence} Le temps moyen reste de quelques secondes, mais il varie beaucoup : 0,3~s pour un refus
+immédiat, 14~s pour M2, où le Web a dû être interrogé deux fois. La recherche Web, plus que le LLM, fixe la
+durée des questions qui en dépendent.
+
+\paragraph{Quand choisir l'agent} Pour une simple FAQ sur un corpus fixe, le RAG classique suffit et coûte
+quatre à cinq fois moins. L'agent se justifie dès que les questions sont variées, mal formulées, ou
+demandent des chiffres calculés et des faits récents.
+
+% ---------------------------------------------------------------------
+\section{Limites}
+\label{sec:limites}
+
+\subsection{Défauts observés}
+
+\begin{itemize}
+  \item \textbf{La date du modèle.} Les modèles ont été entraînés avant la Coupe du monde 2026. L'agent a
+        rejeté W1 comme hors périmètre ; dans le multi-agent, la vérification a refusé la victoire de
+        l'Espagne, pourtant trouvée sur le Web, au motif que le tournoi « n'a pas encore eu lieu ». La date
+        du jour figure dans les consignes de l'agent, mais pas dans celles du vérificateur.
+  \item \textbf{Une requête fausse mais bien citée.} Avec \code{gpt-oss-20b}, l'agent unique a sommé le xG
+        des seuls tirs marqués (2,41 au lieu de 4,23). La réponse reproduit fidèlement sa source : la
+        vérification ne voit pas l'erreur, qui se trouve dans la requête elle-même.
+  \item \textbf{Une réponse partielle abandonnée.} Sur M2, quand le Web est tombé en panne, l'agent unique
+        a refusé toute la question, alors que la base lui avait déjà donné le nombre de buts de la Tunisie.
+  \item \textbf{La fragilité du Web.} DuckDuckGo est parfois indisponible ou ne renvoie rien, et une page
+        ancienne peut donner un fait périmé.
+\end{itemize}
+
+\subsection{Limites de l'évaluation}
+
+\begin{itemize}
+  \item \textbf{Peu de questions} : 16 au total, chacune posée une seule fois. Une question de plus ou de
+        moins change un pourcentage de 15 à 20~points.
+  \item \textbf{La variabilité} : même à température~0, deux exécutions ne suivent pas toujours le même
+        chemin. S1 est juste avec \code{gpt-oss-120b} et fausse avec \code{gpt-oss-20b} ; W1 échoue avec le
+        premier et réussit avec le second.
+  \item \textbf{Le juge} est un LLM. Ses notes ont été relues et les refus notés par règle, mais un second
+        juge ou une notation humaine serait plus sûr.
+  \item \textbf{Le moment des mesures} : le RAG classique a été mesuré plusieurs heures avant l'agent. Les
+        documents et la base ne changent pas ; les résultats du Web, si.
+  \item \textbf{Le quota gratuit} a imposé des campagnes courtes et étalées sur une journée.
+\end{itemize}

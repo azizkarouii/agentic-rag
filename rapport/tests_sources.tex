@@ -1,0 +1,37 @@
+Ces tests reprennent les six questions de la deuxième campagne de mesure (chapitre~\ref{ch:comparaison}),
+posées à l'agent unique avec \code{gpt-oss-120b}. Le tableau~\ref{tab:testsources} compare les sources
+attendues aux outils réellement appelés, relevés dans la trace.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Choix des outils et résultat, agent unique (\code{gpt-oss-120b}).}
+\label{tab:testsources}
+\begin{tabularx}{\linewidth}{@{}lP{2.6cm}P{3.3cm}L@{}}
+\toprule
+\textbf{Cas} & \textbf{Sources attendues} & \textbf{Outils appelés} & \textbf{Résultat} \\
+\midrule
+S1 & SQL & SQL & Juste : Mbappé, 8~buts, 4,23~xG \\
+S2 & SQL, agrégat & SQL & Juste : RD~Congo, 11,39~xG pour 6~buts \\
+W1 & Web & aucun & \textbf{Échec} : jugée à tort hors périmètre \\
+M1 & documents + SQL & documents, SQL & Juste : 0,766 dans l'article, 0,7835 dans la base \\
+M2 & SQL + Web & SQL, Web, Web & Juste : 1~but pour la Tunisie, victoire de l'Espagne \\
+T1 & documents + SQL + Web & documents, SQL, Web, Web & Partiel : définition et xG justes, sélectionneur non trouvé \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Choix des outils} Sur les cinq questions traitées, l'agent appelle exactement les sources
+attendues, sans outil inutile, et le multi-agent fait de même (tableau~\ref{tab:detailarchi}). Les requêtes
+SQL sont écrites à la volée : jointures entre \code{tirs}, \code{matchs} et \code{equipes}, sommes et
+écarts. Quand le moteur renvoie une erreur (colonne inconnue ou ambiguë), l'agent corrige sa requête au tour
+suivant.
+
+\paragraph{W1, un faux refus} Le modèle a jugé la finale de 2026 « hors périmètre » dès le premier appel, sans
+chercher. Ce cas est traité en limite (section~\ref{sec:limites}) : la même question réussit avec
+\code{gpt-oss-20b}, dans les deux architectures.
+
+\paragraph{T1, recherche échouée} La trace montre les garde-fous à l'œuvre. Le premier brouillon donnait
+Didier Deschamps, tiré de la mémoire du modèle et sans source. La vérification l'a rejeté. Les deux recherches
+Web suivantes n'ont rien rendu, et la limite de six itérations a arrêté la boucle. La réponse finale dit
+alors qu'elle n'a pas trouvé le sélectionneur, au lieu de donner un nom périmé : l'information n'est pas
+inventée, mais elle manque.
